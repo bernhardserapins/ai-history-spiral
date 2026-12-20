@@ -20,7 +20,7 @@ Owner: Bernie. Decisions below were made with him; ask before reversing them.
 ## Design direction
 
 - Light "Swiss poster" look: pale ice ground `#e3eef1`, deep ink `#06222e`, white panels, flat colour fields. Dark theme is the same idea at night (`#0b1a20` ground), driven by `prefers-color-scheme` or `data-theme` on `<html>`.
-- Type: **Archivo** (Google Fonts, variable width). Huge wide year numeral top-left (`font-stretch:125%`, weight 800), titles 800 at ~108% width.
+- Type: **Archivo** (Google Fonts, variable width). Huge wide year numeral top-right, right-aligned above the story card, so it never overlaps the scene (which the camera frames left of centre) (`font-stretch:125%`, weight 800), titles 800 at ~108% width.
 - Era colours (also used for the spiral, markers, card top border and the bottom era bar):
   - Foundations `#3f7f95`, Early optimism `#0a5cff`, Winters and rules `#8fa9b3`, Learning from data `#e89a00`, Deep learning `#e4002b`, Generative era `#ff2e7e`, What comes next `#7a8f98`.
 - Accent for highlights inside scenes: hot pink `#ff2e7e`.

@@ -72,11 +72,11 @@ function fog() {
 let t = -1, target = -1, open = false, zoom = 0, active = -2, narrow = false;
 const pos = new THREE.Vector3(), look = new THREE.Vector3(), tmpP = new THREE.Vector3(), tmpL = new THREE.Vector3();
 function pose(s, z, P, L) {
-  const a = ang(s), y = hgt(s), d = (narrow ? 16 : 12.5) - z * 4.5;
+  const a = ang(s), y = hgt(s), d = (narrow ? 16 : 12.5) - z * 3.2;
   const vx = Math.cos(a) * RV, vz = Math.sin(a) * RV;
   const right = [Math.sin(a), -Math.cos(a)];
   P.set(Math.cos(a + .02) * (RV + d), y + 2.8 - z * 1.2, Math.sin(a + .02) * (RV + d));
-  const k = narrow ? 0 : 2.8 + z * 1.4;
+  const k = narrow ? 0 : 2.8 + z * .5;
   L.set(vx + right[0] * k, y + (narrow ? -.9 : .55), vz + right[1] * k);
 }
 function overview(P, L) { const top = hgt(N - 1); P.set(-10, top * .36, 66); L.set(narrow ? 0 : 13, top * .46, 0); }

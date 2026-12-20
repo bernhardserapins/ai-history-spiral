@@ -13,8 +13,8 @@ header{position:fixed;top:0;left:0;right:0;z-index:3;display:flex;align-items:ba
 h1{margin:0;font-size:clamp(18px,2vw,22px);font-weight:800;font-stretch:112%}
 #hint{margin:0;font-size:14px;color:var(--mute)}
 
-#year{position:fixed;left:max(3vw,16px);top:64px;z-index:2;pointer-events:none}
-#year b{display:block;font-size:clamp(64px,12vw,164px);line-height:.85;font-weight:800;font-stretch:125%;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+#year{position:fixed;right:max(3vw,16px);top:64px;z-index:2;pointer-events:none;text-align:right}
+#year b{display:block;font-size:clamp(56px,10vw,148px);line-height:.85;font-weight:800;font-stretch:125%;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
 #year span{display:block;margin-top:10px;font-weight:700;font-size:17px}
 
 #labels{position:fixed;inset:0;z-index:1;pointer-events:none}
