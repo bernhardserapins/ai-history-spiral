@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A history of AI</title>
+<meta name="claude:search" content="An interactive 3D spiral through the history of artificial intelligence, from the 1943 artificial neuron through deep learning and today's AI agents to predictions for the 2030s. Scroll, drag or use the arrow keys to climb the spiral; each milestone has its own small animated 3D scene and a story panel that opens and closes. Light Swiss-poster styling with large year numerals and era colours.">
+<meta name="description" content="Climb a 3D spiral through the history of artificial intelligence, from the first artificial neuron to today's agents and what may come next.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="intro">
+<canvas id="scene" aria-label="3D spiral timeline of AI milestones"></canvas>
+<div id="loading">Loading the spiral…</div>
+
+<header>
+  <h1>A history of AI</h1>
+  <p id="hint">Scroll, drag or use the arrow keys</p>
+</header>
+
+<div id="year" aria-hidden="true"><b id="yNum">1943</b><span id="yEra">to today, and beyond</span></div>
+<div id="labels"></div>
+
+<section id="intro">
+  <h2>Eighty years of thinking machines, on one spiral</h2>
+  <p>Climb from a 1943 sketch of an artificial neuron, through two AI winters and the deep-learning boom, to the agents of today and the open questions ahead. Each milestone has a small scene that shows what was achieved.</p>
+  <button id="start">Start at 1943</button>
+</section>
+
+<section id="card" aria-live="polite">
+  <div class="era" id="cEra"></div>
+  <h2 id="cTitle"></h2>
+  <p id="cText"></p>
+  <div id="more" hidden>
+    <p id="cMore"></p>
+    <p class="see"><b>In the scene:</b> <span id="cSee"></span></p>
+    <a id="cSrc" target="_blank" rel="noopener"></a>
+  </div>
+  <div class="row">
+    <button id="prev" aria-label="Earlier milestone">←</button>
+    <button id="openBtn" aria-expanded="false" aria-controls="more">Open the story</button>
+    <button id="next" aria-label="Later milestone">→</button>
+  </div>
+</section>
+
+<footer>
+  <div id="bar" aria-label="Jump to an era"><i id="knob"></i></div>
+</footer>
+
+<script src="js/vendor/three.min.js"></script>
+<script src="js/data.js"></script>
+<script src="js/visuals.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
