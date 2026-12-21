@@ -2,7 +2,7 @@
 // Scenes are about 5 units wide, stand on y = 0 and face +z (towards the camera).
 (function () {
   const T = THREE;
-  const INK = '#06222e', PAPER = '#ffffff', PALE = '#d4e2e7', HOT = '#ff2e7e', BLUE = '#0a5cff', AMBER = '#e89a00';
+  const INK = '#06222e', PAPER = '#ffffff', PALE = '#b7cad1', HOT = '#ff2e7e', BLUE = '#0a5cff', AMBER = '#e89a00';
   const mat = (c, o = {}) => new T.MeshStandardMaterial(Object.assign({ color: c, roughness: .55, metalness: .05 }, o));
   const box = (w, h, d, c, o) => new T.Mesh(new T.BoxGeometry(w, h, d), mat(c, o));
   const ball = (r, c, o) => new T.Mesh(new T.SphereGeometry(r, 20, 14), mat(c, o));
@@ -36,7 +36,9 @@
   }
   function roundRect(x, a, b, w, h, r) { x.beginPath(); x.moveTo(a + r, b); x.arcTo(a + w, b, a + w, b + h, r); x.arcTo(a + w, b + h, a, b + h, r); x.arcTo(a, b + h, a, b, r); x.arcTo(a, b, a + w, b, r); x.closePath(); }
   function board(w, h, y, c = PAPER) { return at(box(w, h, .08, c), 0, y, -.1); }
-  function glow(m, on, c) { m.material.emissive.set(c || m.material.color); m.material.emissiveIntensity = on; }
+  // A gentle lift only: light already brings a face up to its palette colour, and adding much more
+  // clips the strongest channel and shifts the hue (hot pink turns magenta).
+  function glow(m, on, c) { m.material.emissive.set(c || m.material.color); m.material.emissiveIntensity = on * .3; }
   function snow(g, n, w, h) {
     const p = new Float32Array(n * 3);
     for (let i = 0; i < n; i++) { p[i * 3] = (Math.random() - .5) * w; p[i * 3 + 1] = Math.random() * h; p[i * 3 + 2] = (Math.random() - .5) * 2; }
@@ -441,8 +443,8 @@
   // Build a scene, sat on a round plinth. Future scenes are drawn translucent.
   window.buildVisual = function (key, color, future) {
     const v = (B[key] || B.neuron)(color);
-    const plinth = at(cyl(2.7, .1, PAPER, { roughness: .9 }, 48), 0, -.05); plinth.material.color.set(PAPER);
-    v.g.add(plinth); v.plinth = plinth;
+    const plinth = at(cyl(2.7, .1, PAPER, { roughness: .9 }, 48), 0, -.05);
+    v.g.add(plinth);
     if (future) v.g.traverse(o => { if (o.material && o.material !== plinth.material) { o.material.transparent = true; o.material.opacity = Math.min(o.material.opacity ?? 1, .7); } });
     return v;
   };

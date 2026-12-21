@@ -15,7 +15,7 @@ Then open http://localhost:8000.
 ## Files
 
 - `index.html` – page structure and overlays
-- `css/style.css` – layout and theme (light and dark)
+- `css/style.css` – layout and theme (light only)
 - `js/data.js` – eras and milestones: edit text, dates and sources here
 - `js/visuals.js` – one procedural 3D scene per milestone
 - `js/main.js` – the spiral, camera, navigation and UI

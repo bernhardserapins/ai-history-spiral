@@ -1,5 +1,5 @@
-:root{color-scheme:light dark;--bg:light-dark(#e3eef1,#0b1a20);--ink:light-dark(#06222e,#e6f1f4);--mute:light-dark(#46626c,#9bb1ba);--panel:light-dark(#ffffff,#10252d);--hot:#ff2e7e}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+/* One light theme only: the site is locked to the light "Swiss poster" look on every device. */
+:root{color-scheme:light;--bg:#e3eef1;--ink:#06222e;--mute:#46626c;--panel:#fff;--hot:#ff2e7e;--fs:clamp(56px,10vw,148px)}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%;margin:0}
 body{background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,"Helvetica Neue",Arial,sans-serif;overflow:hidden}
@@ -13,15 +13,15 @@ header{position:fixed;top:0;left:0;right:0;z-index:3;display:flex;align-items:ba
 h1{margin:0;font-size:clamp(18px,2vw,22px);font-weight:800;font-stretch:112%}
 #hint{margin:0;font-size:14px;color:var(--mute)}
 
-#year{position:fixed;right:max(3vw,16px);top:64px;z-index:2;pointer-events:none;text-align:right}
-#year b{display:block;font-size:clamp(56px,10vw,148px);line-height:.85;font-weight:800;font-stretch:125%;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+#year{position:fixed;right:max(3vw,16px);top:60px;z-index:2;pointer-events:none;text-align:right}
+#year b{display:block;font-size:var(--fs);line-height:.85;font-weight:800;font-stretch:125%;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
 #year span{display:block;margin-top:10px;font-weight:700;font-size:17px}
 
 #labels{position:fixed;inset:0;z-index:1;pointer-events:none}
 .lbl{position:absolute;left:0;top:0;pointer-events:auto;cursor:pointer;background:var(--panel);border:0;border-left:4px solid var(--c);padding:6px 10px;font-weight:600;font-size:14px;line-height:1.2;white-space:nowrap;max-width:240px;overflow:hidden;text-overflow:ellipsis;text-align:left;box-shadow:0 2px 0 rgba(6,34,46,.08)}
 .lbl small{display:block;font-weight:800;color:var(--mute);font-size:13px}
 
-#card,#intro{position:fixed;right:max(3vw,16px);bottom:84px;z-index:3;width:min(420px,calc(100% - 32px));background:var(--panel);padding:20px 22px 18px;max-height:calc(100% - 300px);overflow:auto}
+#card,#intro{position:fixed;right:max(3vw,16px);bottom:84px;z-index:3;width:min(440px,calc(100% - 32px));background:var(--panel);padding:20px 22px 18px;max-height:calc(100% - 196px - .85 * var(--fs));overflow:auto}
 #card{border-top:6px solid var(--c,var(--ink))}
 #intro{border-top:6px solid var(--ink)}
 .intro #card,body:not(.intro) #intro{display:none}
@@ -30,7 +30,7 @@ h1{margin:0;font-size:clamp(18px,2vw,22px);font-weight:800;font-stretch:112%}
 #cText{font-size:17px}
 #card .era{font-weight:700;font-size:14px;margin-bottom:6px;color:var(--c)}
 #more{border-top:1px solid color-mix(in srgb,var(--ink) 15%,transparent);padding-top:12px;margin-top:4px}
-#more p{color:var(--mute)}
+#more p{color:var(--mute);font-size:15px}
 #more .see b{color:var(--ink)}
 #cSrc{display:inline-block;color:var(--ink);font-weight:700;text-underline-offset:3px;margin-bottom:6px}
 .row{display:flex;gap:8px;margin-top:8px}
@@ -38,6 +38,7 @@ h1{margin:0;font-size:clamp(18px,2vw,22px);font-weight:800;font-stretch:112%}
 .row button:hover,#start:hover,#openBtn{background:var(--ink);color:var(--bg)}
 #openBtn{flex:1}
 #prev,#next{width:52px;padding:0}
+.row button:disabled{opacity:.3;cursor:default;background:none;color:var(--ink)}
 
 footer{position:fixed;left:0;right:0;bottom:0;z-index:3;padding:14px max(3vw,16px) 18px}
 #bar{display:flex;gap:3px;position:relative;height:40px}
@@ -46,12 +47,23 @@ footer{position:fixed;left:0;right:0;bottom:0;z-index:3;padding:14px max(3vw,16p
 #bar button.dash{background:repeating-linear-gradient(90deg,var(--c) 0 8px,transparent 8px 13px);color:var(--ink)}
 #knob{position:absolute;top:-7px;bottom:-7px;width:4px;margin-left:-2px;background:var(--ink);pointer-events:none;transition:left .3s}
 
+/* Story open: the year steps back so the story fits beside the scene without scrolling. */
+body.open{--fs:64px}
+@media(max-height:680px){
+  :root{--fs:clamp(48px,7vw,84px)}
+  body.open #year{display:none}
+  body.open #card{max-height:calc(100% - 152px)}
+}
 @media(max-width:760px){
+  :root{--fs:clamp(52px,10vw,76px)}
   #year{top:52px}#year span{font-size:15px;margin-top:6px}
   #hint{display:none}
-  #card,#intro{left:12px;right:12px;width:auto;bottom:66px;padding:14px 16px 12px;max-height:46%}
+  #card,#intro{left:12px;right:12px;width:auto;bottom:66px;padding:14px 16px 12px;max-height:44%}
+  body.open #year{display:none}
+  body.open #card{max-height:54%}
   #card h2,#intro h2{font-size:22px}
   #cText{font-size:15px}
+  #more p{font-size:14px}
   footer{padding:10px 12px 12px}#bar{height:30px}#bar button{font-size:0;padding:0}
   .lbl{font-size:13px;max-width:160px}
 }
