@@ -44,19 +44,20 @@ ENG.start = function (canvas) {
   // ---------- post: lens blur by distance from the focus plane, highlights, sRGB, fine paper grain ----------
   let ms, gather, quadS, quadG, quadF; const oc = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1), U = {};
   const VS = 'varying vec2 u; void main(){ u = uv; gl_Position = vec4(position.xy,0.,1.); }';
-  const DEPTH = `uniform sampler2D d; uniform float zn, zf, f, a; float z(vec2 p){ float v = texture2D(d,p).r; return v >= .99999 ? 260. : zn*zf/(zf - v*(zf-zn)); } float coc(float v){ return clamp(abs(1./f - 1./v)*f*a, 0., MAXR); }`;
+  const DEPTH = `uniform sampler2D d; uniform float zn, zf, f, a; float z(vec2 p){ float v = texture2D(d,p).r; return v >= .99999 ? 260. : zn*zf/(zf - v*(zf-zn)); } float coc(float v){ return clamp(abs(1./f - 1./v)*f*a - sharp, 0., MAXR); }`;
   const quad = (fs, uniforms) => { const s = new THREE.Scene(), m = new THREE.ShaderMaterial({ uniforms, vertexShader: VS, fragmentShader: fs, blending: THREE.NoBlending, depthTest: false, depthWrite: false, transparent: true }), o = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), m); o.frustumCulled = false; s.add(o); return s; };
   if (!lite) {
-    for (const k of ['t', 'd', 'g']) U[k] = { value: null }; for (const k of ['zn', 'zf', 'f', 'a', 'e', 'blur']) U[k] = { value: 1 }; U.px = { value: new THREE.Vector2() }; U.rad = { value: 20 };
-    quadG = quad(DEPTH.replace(/MAXR/g, 'rad').replace('uniform float zn', 'uniform float rad, zn') + `
+    for (const k of ['t', 'd', 'g']) U[k] = { value: null }; for (const k of ['zn', 'zf', 'f', 'a', 'e', 'blur']) U[k] = { value: 1 }; U.px = { value: new THREE.Vector2() }; U.rad = { value: 20 }; U.sharp = { value: 1 };
+    quadG = quad(DEPTH.replace(/MAXR/g, 'rad').replace('uniform float zn', 'uniform float rad, sharp, zn') + `
       varying vec2 u; uniform sampler2D t; uniform vec2 px;
       void main(){ float c0 = z(u), k0 = coc(c0); vec4 s = texture2D(t,u); float near = k0;
         for (int i=0;i<8;i++){ float th = float(i)*.785398; float v = z(u + rad*.7*vec2(cos(th),sin(th))*px); if (v < c0) near = max(near, coc(v)); }
-        if (near < .7) { gl_FragColor = s; return; }
+        if (near < .1) { gl_FragColor = s; return; }
+        vec4 s0 = s; float R = min(rad, near*1.1 + 1.);   // look only as far as the blur reaches: small blurs stay clean
         float n = 1., r0 = ${NOISE}*6.2831853;
-        for (int i=0;i<48;i++){ float r = sqrt((float(i)+.5)/48.)*rad, th = float(i)*2.399963 + r0; vec2 p = u + r*vec2(cos(th),sin(th))*px; float cz = z(p), ck = coc(cz); if (cz > c0) ck = min(ck, k0 + .5); float w = smoothstep(r-1.5, r+1.5, ck); s += min(texture2D(t,p), vec4(1.7,1.7,1.7,1.))*w; n += w; }
-        gl_FragColor = s/n; }`, U);
-    quadF = quad(DEPTH.replace(/MAXR/g, 'rad').replace('uniform float zn', 'uniform float rad, zn') + SHOULDER + `
+        for (int i=0;i<48;i++){ float r = sqrt((float(i)+.5)/48.)*R, th = float(i)*2.399963 + r0; vec2 p = u + r*vec2(cos(th),sin(th))*px; float cz = z(p), ck = coc(cz); if (cz > c0) ck = min(ck, k0 + .5); float w = smoothstep(r-1.5, r+1.5, ck); s += min(texture2D(t,p), vec4(1.7,1.7,1.7,1.))*w; n += w; }
+        gl_FragColor = mix(s0, s/n, smoothstep(.1, .8, near)); }`, U);
+    quadF = quad(DEPTH.replace(/MAXR/g, 'rad').replace('uniform float zn', 'uniform float rad, sharp, zn') + SHOULDER + `
       varying vec2 u; uniform sampler2D g; uniform vec2 px; uniform float e, blur;
       void main(){ vec4 s = texture2D(g,u); float k = blur*smoothstep(1.,3.,coc(z(u)));
         if (k > 0.) { vec4 b = s*2.; for (int i=0;i<8;i++){ float th = float(i)*.785398; b += texture2D(g, u + (i-(i/2)*2 == 0 ? 1.2 : 2.)*vec2(cos(th),sin(th))*px); } s = mix(s, b/10., k); }
@@ -75,7 +76,7 @@ ENG.start = function (canvas) {
     if (ms) { ms.depthTexture.dispose(); ms.dispose(); gather.dispose(); }
     ms = new THREE.WebGLMultisampleRenderTarget(bw, bh, half); ms.samples = 4; ms.depthTexture = new THREE.DepthTexture(bw, bh, THREE.UnsignedIntType);
     gather = new THREE.WebGLRenderTarget(bw, bh, Object.assign({ depthBuffer: false }, half));
-    U.px.value.set(1 / bw, 1 / bh); U.rad.value = Math.max(8, Math.min(34, 17 * D * h / 768));
+    U.px.value.set(1 / bw, 1 / bh); U.rad.value = Math.max(8, Math.min(34, 17 * D * h / 768)); U.sharp.value = 1.1 * D * h / 768;   // everything within this many pixels of blur counts as sharp
   }
   const info = {}, tally = () => { info.calls = R.info.render.calls; info.triangles = R.info.render.triangles; };
   function draw({ focus = 10, aperture = 0, exposure = 1 }) {

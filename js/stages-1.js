@@ -29,7 +29,7 @@ STAGE('neuron', {
 
 STAGE('turing', {
   sky: ['#c6d8e2', '#d9e5ea', '#e6ebeb', '#eee9e1'], year: '#f3f8fa', env: ['#ffffff', '#d6e3e9', '#d8d2c6', '#ffd9a8', .2], hemi: ['#f2f8fb', '#d8d2c8', .42], sun: ['#fff0da', 1.15, [-4.5, 7, 6.5], 7, 14],
-  cam: { p: [-1.5, 2.9, 12.4], at: [.15, 1.6, 0], fov: 28, w: 5.6, h: 4.6, ox: .1 }, lens: .05, still: 4,
+  cam: { p: [-1.5, 2.9, 12.4], at: [.15, 1.6, 0], fov: 28, w: 5.6, h: 4.6, ox: .1 }, lens: .034, still: 4,
   build(K) {
     const { smooth, back } = K, door = K.mat('#17566b', { r: .3, coat: .8, cr: .15 }), frame = K.mat('#f6f2ea', { r: .4, coat: .4, cr: .3 }), brass = K.brass(), warm = K.flat('#ffd58a'), parts = [];
     K.floor('#e9e6df', { r: .35, mat: { coat: .6, cr: .25 }, s: 24 });
