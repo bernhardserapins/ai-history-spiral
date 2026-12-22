@@ -1,130 +1,129 @@
-/* One light theme only: the site is locked to the light "Swiss poster" look on every device. */
+/* One light theme only: every scene brings its own light and weather, but the page is never dark. */
 @font-face{font-family:Archivo;font-style:normal;font-weight:400 800;font-stretch:100% 125%;font-display:swap;src:url(../fonts/archivo-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
 @font-face{font-family:Archivo;font-style:normal;font-weight:400 800;font-stretch:100% 125%;font-display:swap;src:url(../fonts/archivo-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
-:root{color-scheme:light;--bg:#e3eef1;--ink:#06222e;--mute:#46626c;--hot:#ff2e7e;--fs:clamp(56px,10vw,148px);
+:root{color-scheme:light;--bg:#e3eef1;--ink:#06222e;--mute:#46626c;--hot:#ff2e7e;--pad:max(2.6vw,16px);
   /* The panels that lie over the 3D canvas are a hair short of opaque on purpose. With fully opaque panels,
      browsers that composite in software (no GPU: some virtual machines, remote desktops, headless test browsers)
      cut the panel's shape out of the canvas at the wrong, mirrored place and leave a blank band over the scene. */
-  --panel:rgb(255 255 255/.996);--strip:rgb(227 238 241/.996)}
+  --panel:rgb(255 255 255/.996)}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%;margin:0}
-body{background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,"Helvetica Neue",Arial,sans-serif;overflow:hidden}
-button{font:inherit;color:inherit}
+body{background:var(--bg);color:var(--ink);font:16px/1.45 Archivo,"Helvetica Neue",Arial,sans-serif;overflow:hidden}
+button{font:inherit;color:inherit;cursor:pointer}
+i{font-style:normal}
 button:focus-visible,a:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
-#scene{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+#sky,#scene{position:fixed;inset:0;width:100%;height:100%;display:block}
+#sky{background:linear-gradient(#cfe2ec,#e2edf2 40%,#eeeff0 72%,#f6f3ee)}
+#scene{touch-action:none;cursor:grab;z-index:1}
 #scene:active{cursor:grabbing}
-#loading{position:fixed;inset:0;display:grid;place-items:center;font-weight:700;z-index:9;background:var(--bg)}
+#loading{position:fixed;inset:0;display:grid;place-items:center;font-weight:700;z-index:9;background:#e2edf2;transition:opacity .5s}
+#loading.done{opacity:0;pointer-events:none}
 
-header{position:fixed;top:0;left:0;right:0;z-index:3;display:flex;align-items:center;gap:14px;padding:14px max(3vw,16px);pointer-events:none}
-h1{margin:0;font-size:clamp(18px,2vw,22px);font-weight:800;font-stretch:112%;white-space:nowrap}
-header nav{display:flex;gap:8px;pointer-events:auto;margin-right:auto}
-header button{height:30px;padding:0 12px;border:1.5px solid var(--ink);border-radius:99px;background:var(--bg);font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap}
-header button:hover{background:var(--ink);color:var(--bg)}
-#hint{margin:0;font-size:14px;color:var(--mute)}
+/* The year stands behind the scene, like the title of a magazine. Predictions are only outlined. */
+#year{position:fixed;left:0;right:0;top:max(9.5vh,64px);text-align:center;pointer-events:none;font-size:min(33.6vw,66vh);line-height:.76;font-weight:800;font-stretch:125%;letter-spacing:-.05em;font-variant-numeric:tabular-nums;white-space:nowrap;opacity:0}
+#year b{display:inline-block;padding-right:.05em}
+#year.front{z-index:2;font-size:min(20vw,44vh);text-align:left;left:2.2vw}
+#year.guess b{color:transparent;-webkit-text-stroke:max(2px,.012em) var(--y,#fff)}
+#poster{position:fixed;left:2.2vw;top:15vh;font-size:min(15.6vw,33vh);line-height:.86;font-weight:800;font-stretch:125%;letter-spacing:-.05em;pointer-events:none;transition:opacity .6s,transform 1.2s cubic-bezier(.3,0,.2,1)}
+body:not(.intro) #poster{opacity:0;transform:translateX(-6vw)}
 
-#year{position:fixed;right:max(3vw,16px);top:60px;z-index:2;pointer-events:none;text-align:right}
-#year b{display:block;font-size:var(--fs);line-height:.85;font-weight:800;font-stretch:125%;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
-#year span{display:block;margin-top:10px;font-weight:700;font-size:17px}
+header{position:fixed;top:0;left:0;right:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px var(--pad);pointer-events:none;transition:opacity .5s}
+header>*{pointer-events:auto}
+h1{margin:0;font-size:19px;font-weight:800;font-stretch:118%;white-space:nowrap}
+#home{padding:4px 0;border:0;background:none;font-stretch:inherit;font-weight:inherit;transition:opacity .4s}
+.intro #home{opacity:0;pointer-events:none}
+header nav{display:flex;gap:8px}
+header nav button{height:34px;padding:0 14px;border:0;border-radius:99px;background:var(--panel);font-size:14px;font-weight:700;white-space:nowrap}
+header nav button:hover,header nav button[aria-pressed=true]{background:var(--ink);color:#fff}
 
-#card,#intro{position:fixed;right:max(3vw,16px);bottom:92px;z-index:4;width:min(440px,calc(100% - 32px));background:var(--panel);padding:20px 22px 18px;max-height:calc(100% - 204px - .85 * var(--fs));overflow:auto}
-#card{border-top:6px solid var(--c,var(--ink));padding-bottom:0}
-#intro{border-top:6px solid var(--ink)}
-.intro #card,body:not(.intro) #intro{display:none}
-#card h2,#intro h2{margin:0 0 8px;font-size:clamp(24px,2.6vw,32px);line-height:1.05;font-weight:800;font-stretch:108%;text-wrap:balance}
-#card p,#intro p{margin:0 0 10px}
-#cText{font-size:17px}
-#card .era{font-weight:700;font-size:14px;margin-bottom:6px;color:color-mix(in srgb,var(--c) 72%,var(--ink))}
-#more{border-top:1px solid color-mix(in srgb,var(--ink) 15%,transparent);padding-top:10px;margin-top:2px}
-#more p{color:var(--mute);font-size:15px;margin-bottom:8px}
-#more .see b{color:var(--ink)}
+button.main,.row button,.ctl button{height:46px;padding:0 18px;border:0;border-radius:8px;background:#e8eff1;font-weight:700;white-space:nowrap}
+button.main{background:var(--ink)!important;color:#fff}
+:is(.row,.ctl) button:hover{background:#d3e0e4}
+button.main:hover{background:#0d3d50!important}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+.row button:not(.main){background:var(--panel)}
+
+#intro{position:fixed;left:calc(2.2vw + 8px);top:calc(15vh + min(15.6vw,33vh)*1.9);z-index:4;transition:opacity .4s}
+#intro p{margin:0 0 18px;font-size:21px;font-weight:700}
+body:not(.intro) #intro,body:not(.outro) #ending{opacity:0;pointer-events:none;visibility:hidden}
+
+#card{position:fixed;right:var(--pad);bottom:66px;z-index:4;width:min(384px,calc(100% - 32px));max-height:calc(100% - 140px);overflow:auto;background:var(--panel);border-top:6px solid var(--c,var(--ink));padding:18px 22px 0;transition:opacity .35s,transform .5s cubic-bezier(.2,.7,.2,1),width .3s}
+.away #card,.cine #card,.intro #card,.outro #card{opacity:0;transform:translateY(16px);pointer-events:none;visibility:hidden;transition:opacity .25s,transform .3s,visibility 0s .3s}
+#card h2{margin:0 0 8px;font-size:30px;line-height:1.03;font-weight:800;font-stretch:108%;text-wrap:balance}
+#card p{margin:0 0 10px;text-wrap:pretty}
+#card .era{margin-bottom:7px;font-size:14px;font-weight:700;line-height:1.3;color:var(--mute)}
+#card .era b{color:var(--ink);font-weight:800}
+body.open #card{width:min(460px,calc(100% - 32px))}
+#more{padding-top:2px}
+#more p{font-size:15px;color:var(--mute)}
+#more blockquote{margin:0 0 12px;padding-left:14px;border-left:4px solid var(--hot);font-size:16px;font-weight:600}
+#more b,#more a{color:var(--ink);font-weight:700}
+#more a{text-underline-offset:3px}
 #card #cSrc{font-size:14px;margin-bottom:6px}
-#cSrc a{color:var(--ink);font-weight:700;text-underline-offset:3px}
-#card button,#start{height:44px;padding:0 16px;font-weight:700;background:none;border:2px solid var(--ink);border-radius:8px;cursor:pointer}
-#card button:hover,#start:hover,#card #openBtn{background:var(--ink);color:var(--bg)}
-/* The controls stay in reach at the foot of the card, also when a long story scrolls on a small phone.
-   Closed: "Open the story" above two wide buttons that name where they lead.
-   Open: one row (earlier, close, later), so the story gets the height. */
-.ctl{position:sticky;bottom:0;display:flex;flex-wrap:wrap;gap:8px;margin:0 -22px;padding:4px 22px 18px;background:var(--panel)}
-#openBtn{flex:1 0 100%}
-body.open .ctl{flex-wrap:nowrap}
-body.open #openBtn{flex:1 1 auto}
-body.open #prev{order:-1}
-body.open #card :is(#prev,#next){flex:0 0 52px;height:44px;padding:0;justify-content:center}
-body.open :is(#prev,#next) span{display:none}
-#card #prev,#card #next{flex:1 1 0;min-width:0;display:flex;align-items:center;gap:8px;height:52px;padding:0 12px;font-size:13px;font-weight:500;line-height:1.25;text-align:left}
-#card #next{justify-content:flex-end;text-align:right}
-#prev span,#next span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
-#prev i,#next i{font-style:normal;font-weight:700;font-size:16px;flex:none}
-#prev b,#next b{font-weight:800}
-#card button:disabled{opacity:.35;cursor:default;background:none;color:var(--ink)}
+.ctl{position:sticky;bottom:0;display:flex;gap:8px;margin:0 -22px;padding:8px 22px 20px;background:var(--panel)}
+#openBtn{flex:1 1 auto}
+.ctl button{padding:0 13px;font-variant-numeric:tabular-nums}
+.ctl button:disabled{opacity:.35;cursor:default}
 
-/* Era bar: a solid strip, a colour rail, the era names beneath it in ink. */
-footer{position:fixed;left:0;right:0;bottom:0;z-index:3;padding:26px max(3vw,16px) 8px;background:var(--strip)}
-/* the strip fades in over the scene; the card sits above it (z-index 4), so the fade never washes over its buttons */
-footer::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:24px;background:linear-gradient(transparent,var(--bg));pointer-events:none}
-#bar{display:flex;gap:3px;position:relative}
-#bar button{flex:1;display:flex;flex-direction:column;gap:7px;min-height:44px;padding:0;border:0;background:none;cursor:pointer;text-align:left}
-#bar button i{display:block;width:100%;height:12px;background:var(--c);transform-origin:bottom;transition:transform .2s}
-#bar button.dash i{background:repeating-linear-gradient(90deg,var(--c) 0 8px,transparent 8px 13px)}
-#bar button.cur i,#bar button:hover i{transform:scaleY(1.5)}
-#bar button span{width:100%;font-size:13px;font-weight:600;line-height:1.2;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#bar button.cur span,#bar button:hover span{color:var(--ink)}
-#bar button.cur span{font-weight:800}
-#bar em{display:none;font-style:normal;font-weight:600;color:var(--mute)}
-#knob{position:absolute;top:-9px;height:24px;width:4px;margin-left:-2px;background:var(--ink);pointer-events:none;transition:left .3s}
-#today{position:absolute;top:-21px;width:0;pointer-events:none;font-style:normal}
-#today span{position:absolute;right:-1px;bottom:0;padding:0 5px 0 0;border-right:2px solid var(--ink);font-size:12px;font-weight:800;line-height:15px;white-space:nowrap}
-.intro #knob{display:none}
+#ending{position:fixed;left:calc(2.2vw + 8px);bottom:15vh;z-index:4;max-width:min(640px,50vw);transition:opacity .8s .3s}
+#ending h2{margin:0 0 18px;font-size:min(7.4vw,14vh);line-height:.9;font-weight:800;font-stretch:122%;letter-spacing:-.04em;text-wrap:balance}
+#ending p{margin:0 0 20px;font-size:19px;max-width:44ch;text-wrap:pretty}
 
-/* Story open: the year steps back so the story fits beside the scene without scrolling. */
-body.open{--fs:56px}
-@media(max-height:680px){
-  :root{--fs:clamp(48px,7vw,84px)}
-  body.open #year{display:none}
-  body.open #card{max-height:calc(100% - 146px)}
+/* Era bar: a thin colour rail. The label rides on it and names the era you are in, or the one you point at. */
+footer{position:fixed;left:var(--pad);right:var(--pad);bottom:0;z-index:3;height:52px;transition:opacity .5s}
+#bar{position:absolute;left:0;right:0;bottom:0;height:100%;display:flex;gap:3px}
+#bar button{flex:1;position:relative;padding:0;border:0;background:none}
+#bar button::after{content:"";position:absolute;left:0;right:0;bottom:17px;height:6px;background:var(--c);transition:height .2s,bottom .2s}
+#bar button.dash::after{background:repeating-linear-gradient(90deg,var(--c) 0 8px,transparent 8px 13px)}
+#bar button.cur::after,#bar button:hover::after{height:12px;bottom:14px}
+#knob{position:absolute;z-index:1;bottom:9px;width:4px;height:22px;margin-left:-2px;background:var(--ink);box-shadow:0 0 0 2px #fff;pointer-events:none;transition:left .5s}
+#today{position:absolute;bottom:14px;width:2px;height:12px;background:var(--ink);pointer-events:none}
+#tip{position:absolute;bottom:33px;padding:3px 9px;background:var(--panel);font-size:13px;font-weight:700;line-height:1.35;white-space:nowrap;transform:translateX(-50%);pointer-events:none;transition:left .5s,opacity .3s}
+#tip em{font-style:normal;font-weight:500;color:var(--mute)}
+.intro :is(#knob,#tip:empty),.outro #knob,#tip:empty{opacity:0}
+
+/* A big moment takes the whole screen for a few seconds; a film shows only the scene and its caption. */
+.cine footer,.film footer,.film header,.cine header{opacity:0}
+.film :is(header,footer):hover,.film header:focus-within{opacity:1}
+.film .ctl{display:none}
+.film #card{padding-bottom:12px;bottom:40px}
+
+@media(max-width:760px),(max-aspect-ratio:1/1){
+  :root{--pad:12px}
+  header{padding:10px 12px}
+  h1{font-size:17px}
+  header nav{gap:6px}
+  header nav button{height:34px;padding:0 11px;font-size:13px}
+  body:not(.intro) #mode{display:none}
+  #year{top:58px;font-size:min(33.6vw,24vh)}
+  #year.front{top:62px;font-size:min(30vw,22vh)}
+  #poster{left:12px;top:62px;font-size:min(20.5vw,15vh);z-index:3}
+  #intro{left:14px;right:12px;top:calc(62px + min(20.5vw,15vh)*2.72)}
+  #intro p{max-width:46vw;line-height:1.3}
+  #intro div{position:fixed;left:12px;bottom:66px}
+  #intro p{font-size:18px;margin-bottom:12px}
+  #card,body.open #card{left:12px;right:12px;width:auto;bottom:58px;padding:14px 16px 0;max-height:44%}
+  body.open #card{max-height:70%}
+  #more .see{display:none}
+  #card h2{font-size:25px}
+  .ctl{margin:0 -16px;padding:4px 16px 14px}
+  #more p{font-size:14px;margin-bottom:8px}
+  #more blockquote{font-size:14.5px;margin-bottom:8px;padding-left:12px}
+  #ending{left:12px;right:12px;bottom:66px;max-width:none}
+  #ending h2{font-size:min(12.5vw,9vh);margin-bottom:10px}
+  #ending p{font-size:16px;margin-bottom:14px}
 }
-@media(max-width:760px){
-  :root{--fs:clamp(52px,10vw,76px)}
-  header{padding:12px;gap:8px}
-  header button{height:28px;padding:0 9px;font-size:12px}
-  #year{top:52px}#year span{font-size:15px;margin-top:6px}
-  #hint{display:none}
-  #card,#intro{left:12px;right:12px;width:auto;bottom:74px;padding:14px 16px 12px;max-height:46%}
-  #card{padding-bottom:0}
-  .ctl{margin:0 -16px;padding:2px 16px 12px}
-  body.open #year{display:none}
-  body.open #card{max-height:58%}
-  #card h2,#intro h2{font-size:22px}
-  #cText{font-size:15px}
-  #more p{font-size:14px}
-  #card button,#start{height:42px}
-  #card #prev,#card #next{height:48px}
-  footer{padding:24px 12px 6px}
-  #today{top:-9px}   /* inside the strip's own top padding: the card ends just above the strip here */
-  #bar button{min-height:40px}
-  #bar button span{display:none}
-  #bar button.cur span{display:block;position:absolute;left:0;right:0;top:22px;width:auto}
-  #bar em{display:inline}
-}
-/* Short phones (most phones while the browser's own bars show): one row of controls, and the two outer
-   buttons name only the year, so the scene keeps its height. */
-@media(max-width:760px) and (max-height:700px){
-  .ctl{flex-wrap:nowrap}
-  #openBtn{flex:1 1 auto;padding:0 8px;white-space:nowrap}
-  #prev{order:-1}
-  #card #prev,#card #next{flex:0 0 auto;min-width:46px;height:42px;gap:6px;padding:0 8px;justify-content:center}
-  #prev span,#next span{font-size:0}
-  #prev b,#next b{font-size:13px}
-  #prev span:empty{display:none}
-}
-@media(prefers-reduced-motion:reduce){#knob,#bar button i{transition:none}}
+@media(max-height:700px){body.open #card{max-width:calc(100% - 24px)}#more p,#more blockquote{font-size:14px;margin-bottom:7px}#card h2{font-size:25px}#card .era{margin-bottom:4px}#card p{margin-bottom:7px}.ctl{padding-bottom:14px}.ctl button,.row button{height:42px}}
+@media(max-width:380px){.ctl button{padding:0 9px}header nav button{padding:0 9px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 
 /* Text version: what the page is without scripts or WebGL, and what "Text version" switches to. */
 #text{display:none}
 html:not(.js) header nav{display:none}
 html:not(.gl),html:not(.gl) body{height:auto}
 html:not(.gl) body{overflow:auto}
-html:not(.gl) :is(#scene,#loading,#year,#card,#intro,footer,#hint,#home){display:none!important}
+html:not(.gl) :is(#sky,#scene,#loading,#year,#poster,#card,#intro,#ending,footer,#play,#sound){display:none!important}
+html:not(.gl) #home{opacity:1;pointer-events:auto}
 html:not(.gl) header{position:static;pointer-events:auto;max-width:800px;margin:0 auto;padding:20px max(4vw,16px) 0}
 html:not(.gl) #text{display:block;max-width:800px;margin:0 auto;padding:8px max(4vw,16px) 80px}
 #text .lede{font-size:19px;max-width:60ch;margin:14px 0 0}
@@ -136,6 +135,8 @@ html:not(.gl) #text{display:block;max-width:800px;margin:0 auto;padding:8px max(
 #text h3{margin:0 0 4px;font-size:20px;line-height:1.2;font-weight:800;text-wrap:balance}
 #text h3 b{font-stretch:125%;margin-right:8px;font-variant-numeric:tabular-nums}
 #text p{margin:0 0 8px}
+#text .hook{font-size:19px;font-weight:700}
+#text blockquote{margin:0 0 10px;padding-left:14px;border-left:4px solid var(--hot);font-weight:600}
 #text .more,#text .src{color:var(--mute)}
 #text .src{font-size:15px}
 #text a{color:var(--ink);font-weight:700;text-underline-offset:3px}

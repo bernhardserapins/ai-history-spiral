@@ -5,16 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
 <title>A history of AI</title>
-<meta name="claude:search" content="An interactive 3D spiral through the history of artificial intelligence, from the 1943 artificial neuron through deep learning and today's AI agents to predictions for the 2030s. Scroll, drag or use the arrow keys to climb the spiral; each milestone has its own small animated 3D scene, a story panel that opens and closes, and links to sources. A plain text version of the whole timeline is one click away. Light Swiss-poster styling with large year numerals and era colours.">
-<meta name="description" content="Climb a 3D spiral through the history of artificial intelligence, from the first artificial neuron to today's agents and what may come next.">
+<meta name="claude:search" content="An interactive 3D spiral through the history of artificial intelligence, from the 1943 artificial neuron through deep learning and today's AI agents to predictions for the 2030s. Scroll, drag or use the arrow keys to climb, or press Play and watch it as a film. Each of the 30 milestones is a full-screen animated scene with a story, a human moment and links to sources; between them, thousands of grains carry one scene up the spiral and build the next. Optional sound, a plain text version, light poster styling with giant year numerals.">
+<meta name="description" content="Eighty years of teaching machines to think, on one 3D spiral: 30 animated scenes from the first artificial neuron to today's agents and what may come next.">
 <!-- Sharing preview. Once the site has a public address, add og:url and make og:image an absolute URL. -->
 <meta property="og:type" content="website">
 <meta property="og:title" content="A history of AI">
-<meta property="og:description" content="Climb a 3D spiral through the history of artificial intelligence, from the first artificial neuron to today's agents and what may come next.">
+<meta property="og:description" content="Eighty years of teaching machines to think, on one 3D spiral: 30 animated scenes from the first artificial neuron to today's agents and what may come next.">
 <meta property="og:image" content="og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="A spiral of small 3D scenes in era colours beside the title A history of AI">
+<meta property="og:image:alt" content="The words A history of AI with a coloured spiral of small 3D scenes winding past them">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.png" sizes="48x48" type="image/png">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -25,44 +25,51 @@
 <script>document.documentElement.classList.add('js', 'gl');</script>
 </head>
 <body class="intro">
+<div id="sky" aria-hidden="true"></div>
+<div id="year" aria-hidden="true"><b></b></div>
+<div id="poster" aria-hidden="true">A history<br>of AI</div>
 <canvas id="scene" aria-label="3D spiral timeline of AI milestones"></canvas>
-<div id="loading">Loading the spiral…</div>
+<div id="loading">Unrolling the spiral…</div>
 
 <header>
-  <h1 id="title">A history of AI</h1>
+  <h1 id="title"><button id="home" title="Back to the whole spiral">A history of AI</button></h1>
   <nav aria-label="View">
-    <button id="home" hidden>Overview</button>
+    <button id="play" aria-pressed="false">Play</button>
+    <button id="sound" aria-pressed="false">Sound off</button>
     <button id="mode">Text version</button>
   </nav>
-  <p id="hint">Scroll, drag or use the arrow keys</p>
 </header>
 
-<div id="year" aria-hidden="true"><b id="yNum">1943</b><span id="yEra">to today, and beyond</span></div>
-
 <section id="intro">
-  <h2>Eighty years of thinking machines, on one spiral</h2>
-  <p>Climb from a 1943 sketch of an artificial neuron, through two AI winters and the deep-learning boom, to the agents of today and the open questions ahead. Each milestone has a small scene that shows what was achieved.</p>
-  <button id="start">Start at 1943</button>
+  <p>Eighty years of teaching machines to think.</p>
+  <div class="row"><button id="start" class="main">Start at 1943 <i aria-hidden="true">→</i></button><button id="film">Play it as a film</button></div>
 </section>
 
 <section id="card" aria-live="polite">
-  <div class="era" id="cEra"></div>
+  <p class="era" id="cEra"></p>
   <h2 id="cTitle"></h2>
   <p id="cText"></p>
   <div id="more" hidden>
     <p id="cMore"></p>
+    <blockquote id="cHuman"></blockquote>
     <p class="see"><b>In the scene:</b> <span id="cSee"></span></p>
     <p id="cSrc"></p>
   </div>
   <div class="ctl">
-    <button id="openBtn" aria-expanded="false" aria-controls="more">Open the story</button>
-    <button id="prev"><i aria-hidden="true">←</i><span></span></button>
-    <button id="next"><span></span><i aria-hidden="true">→</i></button>
+    <button id="openBtn" class="main" aria-expanded="false" aria-controls="more">Read the story</button>
+    <button id="prev"><i aria-hidden="true">←</i> <span></span></button>
+    <button id="next"><span></span> <i aria-hidden="true">→</i></button>
   </div>
 </section>
 
+<section id="ending">
+  <h2>What would you put next?</h2>
+  <p>You have climbed eighty years, from one artificial neuron to machines that work beside us. The next turn of the spiral is not written yet.</p>
+  <div class="row"><button id="share" class="main">Share this climb</button><button id="again">Start again</button></div>
+</section>
+
 <footer id="foot">
-  <div id="bar" role="group" aria-label="Jump to an era"><i id="knob"></i><i id="today"><span>Today</span></i></div>
+  <div id="bar" role="group" aria-label="Jump to an era"><i id="knob"></i><i id="today"></i><span id="tip"></span></div>
 </footer>
 
 <main id="text">
@@ -74,20 +81,26 @@
 <h2>Foundations <small>1943–1956</small></h2>
 <article id="t1943">
 <h3><b>1943</b> The artificial neuron</h3>
-<p>McCulloch and Pitts show that a simple on/off cell, wired into networks, can compute logic.</p>
+<p class="hook">A brain cell made of logic</p>
+<p>McCulloch and Pitts show that a simple on/off cell, wired into networks, can compute any logical rule.</p>
 <p class="more">Warren McCulloch and Walter Pitts modelled a brain cell as a switch that fires when enough of its inputs are on. Networks of these switches could compute any logical rule, an idea every neural network still builds on.</p>
-<p class="src">Source: <a href="https://link.springer.com/article/10.1007/BF02478259" rel="noopener">McCulloch and Pitts, the original paper (1943)</a></p>
+<blockquote>Pitts was eighteen and homeless when McCulloch took him in. They worked on the paper at night, once the children were asleep.</blockquote>
+<p class="src">Sources: <a href="https://link.springer.com/article/10.1007/BF02478259" rel="noopener">McCulloch and Pitts, the original paper (1943)</a> · <a href="https://nautil.us/the-man-who-tried-to-redeem-the-world-with-logic-235253" rel="noopener">Nautilus, the story of Walter Pitts</a></p>
 </article>
 <article id="t1950">
 <h3><b>1950</b> Turing asks “Can machines think?”</h3>
-<p>Alan Turing proposes the imitation game as a practical test of machine intelligence.</p>
-<p class="more">In “Computing Machinery and Intelligence”, Turing swapped a vague question for a concrete one: can a judge, chatting by text, tell a machine from a person? The Turing test framed AI debates for the next seventy years.</p>
-<p class="src">Source: <a href="https://academic.oup.com/mind/article/LIX/236/433/986238" rel="noopener">Turing, “Computing Machinery and Intelligence” (1950)</a></p>
+<p class="hook">Could you tell it from a person?</p>
+<p>Alan Turing swaps a vague question for a test: if you cannot tell a machine from a person by its answers, does it think?</p>
+<p class="more">In “Computing Machinery and Intelligence” he imagined a judge who chats by text with a person and a machine and has to say which is which. This “imitation game”, now called the Turing test, framed debates about AI for the next seventy years.</p>
+<blockquote>In Turing’s own example the machine adds two numbers, waits thirty seconds and gets the sum wrong. It was probably on purpose: people make mistakes too.</blockquote>
+<p class="src">Sources: <a href="https://academic.oup.com/mind/article/LIX/236/433/986238" rel="noopener">Turing, “Computing Machinery and Intelligence” (1950)</a> · <a href="https://spectrum.ieee.org/untold-history-of-ai-why-alan-turing-wanted-ai-to-make-mistakes" rel="noopener">IEEE Spectrum, Turing’s deliberate mistake</a></p>
 </article>
 <article id="t1956">
 <h3><b>1956</b> The Dartmouth workshop</h3>
-<p>A summer workshop names the field “artificial intelligence” and launches it as a discipline.</p>
+<p class="hook">They thought it would take one summer</p>
+<p>A handful of researchers meet at Dartmouth College, name the field “artificial intelligence”, and set out to solve it.</p>
 <p class="more">John McCarthy, Marvin Minsky, Claude Shannon and Nathaniel Rochester proposed that “every aspect of learning… can in principle be so precisely described that a machine can be made to simulate it.” The eight-week meeting gave AI its name and its first research agenda.</p>
+<blockquote>The proposal asked for ten people and two months, and hoped that would be enough for a significant advance.</blockquote>
 <p class="src">Source: <a href="https://ojs.aaai.org/index.php/aimagazine/article/view/1911/1809" rel="noopener">The Dartmouth proposal (1955)</a></p>
 </article>
 </section>
@@ -95,177 +108,231 @@
 <h2>Early optimism <small>1958–1969</small></h2>
 <article id="t1958">
 <h3><b>1958</b> The Perceptron</h3>
+<p class="hook">It learned by being wrong</p>
 <p>Frank Rosenblatt builds a machine that learns to sort simple patterns from examples.</p>
 <p class="more">The perceptron adjusted its own weights every time it made a mistake, so it learned instead of being programmed. The press predicted machines that would walk, talk and see; the reality was a line that separates two groups of points.</p>
-<p class="src">Source: <a href="https://psycnet.apa.org/doiLanding?doi=10.1037%2Fh0042519" rel="noopener">Rosenblatt, “The Perceptron” (1958)</a></p>
+<blockquote>The US Navy, which paid for it, expected a machine that would “walk, talk, see, write, reproduce itself and be conscious of its existence”.</blockquote>
+<p class="src">Sources: <a href="https://psycnet.apa.org/doiLanding?doi=10.1037%2Fh0042519" rel="noopener">Rosenblatt, “The Perceptron” (1958)</a> · <a href="https://www.popsci.com/technology/ai-humanoid-robots-history/" rel="noopener">Popular Science, on the 1958 press reports</a></p>
 </article>
 <article id="t1966">
 <h3><b>1966</b> ELIZA</h3>
-<p>A short script that reflects your words back convinces people a computer understands them.</p>
+<p class="hook">The first machine people confided in</p>
+<p>ELIZA only turns your own words into questions. People pour their hearts out to it anyway.</p>
 <p class="more">Joseph Weizenbaum’s ELIZA played a therapist by matching keywords and turning statements into questions. Users confided in it anyway, which alarmed Weizenbaum and gave a name to the “ELIZA effect”: our habit of reading understanding into fluent text.</p>
-<p class="src">Source: <a href="https://doi.org/10.1145/365153.365168" rel="noopener">Weizenbaum, the ELIZA paper (1966)</a></p>
+<blockquote>Weizenbaum’s own secretary, who knew it was only a program, asked him to leave the room so she could talk to it in private.</blockquote>
+<p class="src">Sources: <a href="https://doi.org/10.1145/365153.365168" rel="noopener">Weizenbaum, the ELIZA paper (1966)</a> · <a href="https://spectrum.ieee.org/why-people-demanded-privacy-to-confide-in-the-worlds-first-chatbot" rel="noopener">IEEE Spectrum, on confiding in ELIZA</a></p>
 </article>
 <article id="t1969">
 <h3><b>1969</b> The limits of the perceptron</h3>
+<p class="hook">One straight line was not enough</p>
 <p>Minsky and Papert show what single-layer networks cannot learn, and interest in neural nets fades.</p>
 <p class="more">Their book “Perceptrons” proved that a single layer cannot learn some simple patterns, the best known being XOR. The result was correct but read as a verdict on the whole approach, and neural-network research lost funding for over a decade.</p>
-<p class="src">Source: <a href="https://mitpress.mit.edu/9780262630221/perceptrons/" rel="noopener">Minsky and Papert, “Perceptrons” (MIT Press)</a></p>
+<blockquote>Minsky and Rosenblatt, the inventor of the perceptron, had gone to the same high school in the Bronx, one year apart.</blockquote>
+<p class="src">Sources: <a href="https://mitpress.mit.edu/9780262630221/perceptrons/" rel="noopener">Minsky and Papert, “Perceptrons” (MIT Press)</a> · <a href="https://news.cornell.edu/node/313946" rel="noopener">Cornell, on Rosenblatt and Minsky</a></p>
 </article>
 </section>
 <section style="--c:#8fa9b3">
 <h2>Winters and rules <small>1973–1987</small></h2>
 <article id="t1973">
 <h3><b>1973</b> The first AI winter</h3>
-<p>After promises go unmet, the Lighthill report leads to deep cuts in AI funding.</p>
+<p class="hook">Then everybody left</p>
+<p>The promises had been too big. The money stopped, and the field went quiet for years.</p>
 <p class="more">Sir James Lighthill told the UK’s Science Research Council that “in no part of the field have the discoveries made so far produced the major impact that was then promised”. Funding fell in Britain, and US agencies such as DARPA also pulled back from open-ended research.</p>
-<p class="src">Source: <a href="https://www.aiai.ed.ac.uk/events/lighthill1973/lighthill.pdf" rel="noopener">The Lighthill report (1973)</a></p>
+<blockquote>In a televised debate Lighthill called the general-purpose robot a “mirage”. The roboticists answered with a film of their robot building a model car.</blockquote>
+<p class="src">Sources: <a href="https://www.aiai.ed.ac.uk/events/lighthill1973/lighthill.pdf" rel="noopener">The Lighthill report (1973)</a> · <a href="https://spectrum.ieee.org/freddy-robot-british-ai-winter" rel="noopener">IEEE Spectrum, on the Lighthill debate</a></p>
 </article>
 <article id="t1980">
 <h3><b>1980</b> Expert systems</h3>
-<p>Hand-written rules capture expert know-how; XCON configures computer orders for DEC.</p>
+<p class="hook">An expert in a filing cabinet</p>
+<p>Companies write down what their experts know as thousands of if-then rules, and machines follow them.</p>
 <p class="more">Instead of general intelligence, expert systems encoded the if-then rules of specialists. XCON checked and configured customer orders at Digital Equipment Corporation and was reported to save the company tens of millions of dollars a year, sparking a commercial boom.</p>
-<p class="src">Source: <a href="https://ojs.aaai.org/index.php/aimagazine/article/view/100" rel="noopener">McDermott, “R1: The Formative Years” (1981)</a></p>
+<blockquote>XCON grew from about 2,500 rules to more than 10,000 by 1989, and people had to write and maintain every one of them.</blockquote>
+<p class="src">Sources: <a href="https://ojs.aaai.org/index.php/aimagazine/article/view/100" rel="noopener">McDermott, “R1: The Formative Years” (1981)</a> · <a href="https://en.wikipedia.org/wiki/Xcon" rel="noopener">The XCON system (Wikipedia)</a></p>
 </article>
 <article id="t1986">
 <h3><b>1986</b> Backpropagation</h3>
-<p>Rumelhart, Hinton and Williams popularise a way to train networks with many layers.</p>
+<p class="hook">Mistakes, passed backwards</p>
+<p>Rumelhart, Hinton and Williams show how an error can travel back through many layers and teach each one.</p>
 <p class="more">Backpropagation sends the error at the output backwards through the network, telling every connection how to change. It answered the perceptron’s limits: hidden layers could now be trained, and they learned useful internal features on their own.</p>
-<p class="src">Source: <a href="https://doi.org/10.1038/323533a0" rel="noopener">Rumelhart, Hinton and Williams, Nature (1986)</a></p>
+<blockquote>Years earlier, Hinton’s supervisor kept telling him that neural networks were nonsense. Each time, Hinton asked for another six months.</blockquote>
+<p class="src">Sources: <a href="https://doi.org/10.1038/323533a0" rel="noopener">Rumelhart, Hinton and Williams, Nature (1986)</a> · <a href="https://groups.inf.ed.ac.uk/aics_history/AICSCSHistory_Interview005_GeoffreyHinton_publish.pdf" rel="noopener">Hinton, interview, University of Edinburgh</a></p>
 </article>
 <article id="t1987">
 <h3><b>1987</b> The second AI winter</h3>
-<p>The market for specialised AI hardware collapses and rule-based systems prove brittle.</p>
+<p class="hook">The expensive machines fall</p>
+<p>Cheaper desktop computers overtake the special machines built for AI, and the market collapses.</p>
 <p class="more">Cheaper desktop computers overtook dedicated Lisp machines, and expert systems turned out costly to maintain and quick to break outside their narrow domain. Hundreds of AI companies folded and “AI” became a word to avoid in grant proposals.</p>
-<p class="src">Source: <a href="https://www.holloway.com/g/making-things-think/sections/the-second-ai-winter-19871993" rel="noopener">“Making Things Think”: the second AI winter</a></p>
+<blockquote>The very first .com address, registered in 1985, belonged to a maker of these machines: symbolics.com.</blockquote>
+<p class="src">Sources: <a href="https://www.holloway.com/g/making-things-think/sections/the-second-ai-winter-19871993" rel="noopener">“Making Things Think”: the second AI winter</a> · <a href="https://betanews.com/2025/03/15/the-internets-first-com-was-registered-40-years-ago-today-six-years-before-the-launch-of-the-web/" rel="noopener">BetaNews, on the first .com</a></p>
 </article>
 </section>
 <section style="--c:#e89a00">
 <h2>Learning from data <small>1989–2011</small></h2>
 <article id="t1989">
 <h3><b>1989</b> Networks learn to read</h3>
-<p>Yann LeCun’s convolutional network learns to read handwritten postal codes.</p>
+<p class="hook">It read the post</p>
+<p>Yann LeCun’s network learns to read handwritten postal codes, simply by looking at thousands of them.</p>
 <p class="more">A convolutional network slides small learned filters across an image, so the same feature detector works anywhere. LeCun’s system at Bell Labs learned to read ZIP code digits from US mail, and its descendants later read millions of bank cheques a day.</p>
-<p class="src">Source: <a href="https://proceedings.neurips.cc/paper/1989/hash/53c3bce66e43be4f209556518c2fcb54-Abstract.html" rel="noopener">LeCun et al., the digit-reading paper (1989)</a></p>
+<blockquote>The network had 9,760 values to adjust and took three days to train. GPT-3, thirty-one years later, had 175 billion.</blockquote>
+<p class="src">Sources: <a href="https://proceedings.neurips.cc/paper/1989/hash/53c3bce66e43be4f209556518c2fcb54-Abstract.html" rel="noopener">LeCun et al., the digit-reading paper (1989)</a> · <a href="https://en.wikipedia.org/wiki/LeNet" rel="noopener">LeNet, figures (Wikipedia)</a></p>
 </article>
 <article id="t1997">
 <h3><b>1997</b> Deep Blue beats Kasparov</h3>
-<p>IBM’s chess machine defeats the reigning world champion in a six-game match.</p>
+<p class="hook">The king tips over</p>
+<p>IBM’s Deep Blue wins a match against the reigning world champion, Garry Kasparov.</p>
 <p class="more">Deep Blue searched about 200 million positions a second with hand-tuned evaluation. It won 3½–2½, showing that raw search plus expert knowledge could beat the best human at a game long seen as a test of intellect.</p>
-<p class="src">Source: <a href="https://www.ibm.com/history/deep-blue" rel="noopener">IBM history: Deep Blue</a></p>
+<blockquote>Kasparov later called Deep Blue “as intelligent as your alarm clock”, if a ten-million-dollar one.</blockquote>
+<p class="src">Sources: <a href="https://www.ibm.com/history/deep-blue" rel="noopener">IBM history: Deep Blue</a> · <a href="https://www.technologyreview.com/2022/10/06/1060824/i-was-there-when-ai-mastered-chess/amp/" rel="noopener">MIT Technology Review, Kasparov looks back</a></p>
 </article>
 <article id="t2009">
 <h3><b>2009</b> ImageNet</h3>
-<p>Millions of labelled photos give machine vision a shared, massive benchmark.</p>
+<p class="hook">Show it everything</p>
+<p>ImageNet collects millions of labelled photos, so machines can learn to see from examples.</p>
 <p class="more">Fei-Fei Li’s team labelled millions of images across thousands of categories using crowd workers. Its yearly challenge, from 2010, gave researchers one scoreboard and enough data to make learning approaches pay off.</p>
-<p class="src">Source: <a href="https://ieeexplore.ieee.org/document/5206848" rel="noopener">Deng et al., the ImageNet paper (2009)</a></p>
+<blockquote>At the pace of student helpers, labelling the pictures would have taken ninety years. So the team asked the internet instead.</blockquote>
+<p class="src">Sources: <a href="https://ieeexplore.ieee.org/document/5206848" rel="noopener">Deng et al., the ImageNet paper (2009)</a> · <a href="https://qz.com/1034972/the-data-that-changed-the-direction-of-ai-research-and-possibly-the-world" rel="noopener">Quartz, the story of ImageNet</a></p>
 </article>
 <article id="t2011">
 <h3><b>2011</b> Watson wins Jeopardy!</h3>
-<p>IBM’s question-answering system beats the quiz show’s greatest champions.</p>
+<p class="hook">The machine buzzed first</p>
+<p>IBM’s Watson beats the two greatest champions of the quiz show Jeopardy!, live on television.</p>
 <p class="more">Watson combined hundreds of language-analysis methods to parse puns and clues, then ranked candidate answers by confidence. Beating Ken Jennings and Brad Rutter on live television made open-domain question answering look real.</p>
-<p class="src">Source: <a href="https://www.ibm.com/history/watson-jeopardy" rel="noopener">IBM history: Watson on “Jeopardy!”</a></p>
+<blockquote>Under his last answer Ken Jennings wrote: “I for one welcome our new computer overlords.”</blockquote>
+<p class="src">Sources: <a href="https://www.ibm.com/history/watson-jeopardy" rel="noopener">IBM history: Watson on “Jeopardy!”</a> · <a href="https://www.npr.org/sections/thetwo-way/2011/02/17/133834740/who-is-the-new-overlord" rel="noopener">NPR, on the final game</a></p>
 </article>
 </section>
 <section style="--c:#e4002b">
 <h2>Deep learning <small>2012–2017</small></h2>
 <article id="t2012">
 <h3><b>2012</b> AlexNet</h3>
-<p>A deep network trained on graphics cards wins ImageNet by a wide margin.</p>
+<p class="hook">The day computers learned to see</p>
+<p>AlexNet, a deep network trained on graphics cards, beats every other vision system by a wide margin.</p>
 <p class="more">Alex Krizhevsky, Ilya Sutskever and Geoffrey Hinton cut the top-5 error to about 15%, against 26% for the runner-up. Deep networks, big data and GPUs had come together, and within two years almost every vision system used deep learning.</p>
-<p class="src">Source: <a href="https://papers.nips.cc/paper/2012/hash/c399862d3b9d6b76c8436e924a68c45b-Abstract.html" rel="noopener">Krizhevsky et al., the AlexNet paper (2012)</a></p>
+<blockquote>It was trained on two gaming cards in Krizhevsky’s bedroom at his parents’ house. Hinton’s summary: “Ilya thought we should do it, Alex made it work, and I got the Nobel Prize.”</blockquote>
+<p class="src">Sources: <a href="https://papers.nips.cc/paper/2012/hash/c399862d3b9d6b76c8436e924a68c45b-Abstract.html" rel="noopener">Krizhevsky et al., the AlexNet paper (2012)</a> · <a href="https://computerhistory.org/blog/chm-releases-alexnet-source-code/" rel="noopener">Computer History Museum, the AlexNet code</a></p>
 </article>
 <article id="t2013">
 <h3><b>2013</b> Words become numbers</h3>
+<p class="hook">King, minus man, plus woman</p>
 <p>word2vec gives every word a position in space, where direction carries meaning.</p>
 <p class="more">Tomas Mikolov’s team at Google trained a simple network to guess a word from its neighbours in over a billion words of text. Words used in similar ways ended up close together, and relationships became directions: king minus man plus woman lands near queen. Every language model since starts by turning words into numbers this way.</p>
+<blockquote>It learned all this in less than a day, from 1.6 billion words, without anyone telling it what a single word means.</blockquote>
 <p class="src">Source: <a href="https://arxiv.org/abs/1301.3781" rel="noopener">Mikolov et al., the word2vec paper (2013)</a></p>
 </article>
 <article id="t2014">
 <h3><b>2014</b> Generative adversarial networks</h3>
-<p>Two networks compete, one forging images and one spotting fakes, until the forgeries look real.</p>
+<p class="hook">The forger and the critic</p>
+<p>Two networks compete: one forges pictures, one spots fakes. Both get better, until the forgeries look real.</p>
 <p class="more">Ian Goodfellow’s GANs pit a generator against a discriminator. Each improves by beating the other, and by the end of the decade GANs produced photo-realistic faces of people who never existed.</p>
-<p class="src">Source: <a href="https://arxiv.org/abs/1406.2661" rel="noopener">Goodfellow et al., the GAN paper (2014)</a></p>
+<blockquote>Goodfellow had the idea in a Montreal bar, arguing with friends who doubted it. He went home, coded it that night, and it worked the first time.</blockquote>
+<p class="src">Sources: <a href="https://arxiv.org/abs/1406.2661" rel="noopener">Goodfellow et al., the GAN paper (2014)</a> · <a href="https://www.technologyreview.com/2018/02/21/145289/the-ganfather-the-man-whos-given-machines-the-gift-of-imagination/" rel="noopener">MIT Technology Review, “The GANfather”</a></p>
 </article>
 <article id="t2016">
 <h3><b>2016</b> AlphaGo beats Lee Sedol</h3>
-<p>A system that learned from self-play wins at Go, long thought decades away.</p>
+<p class="hook">The move nobody saw coming</p>
+<p>AlphaGo, taught partly by playing itself, beats Lee Sedol at a game thought to be decades out of reach.</p>
 <p class="more">Go has too many positions for brute-force search. DeepMind, which in 2013 had shown a network learning Atari games from the screen alone, combined deep networks with search and self-play. AlphaGo won 4–1 in Seoul, and its creative “move 37” in game two changed how professionals think about the game.</p>
-<p class="src">Sources: <a href="https://doi.org/10.1038/nature16961" rel="noopener">Silver et al., Nature (2016)</a> · <a href="https://en.wikipedia.org/wiki/AlphaGo_versus_Lee_Sedol" rel="noopener">The match (Wikipedia)</a></p>
+<blockquote>AlphaGo itself put the chance that a human would play move 37 at one in ten thousand. A commentator first thought it was a mistake.</blockquote>
+<p class="src">Sources: <a href="https://doi.org/10.1038/nature16961" rel="noopener">Silver et al., Nature (2016)</a> · <a href="https://en.wikipedia.org/wiki/AlphaGo_versus_Lee_Sedol" rel="noopener">The match (Wikipedia)</a> · <a href="https://artsandculture.google.com/story/kQXBk0X1qEe5KA?hl=en" rel="noopener">Google Arts &amp; Culture, the story of AlphaGo</a></p>
 </article>
 <article id="t2017">
 <h3><b>2017</b> The Transformer</h3>
-<p>“Attention Is All You Need” introduces the architecture behind modern language models.</p>
+<p class="hook">Every word looks at every other</p>
+<p>The Transformer lets a model weigh every word against every other. Today’s language models are all built on it.</p>
 <p class="more">Google researchers replaced the word-by-word networks then in use (LSTMs, invented in 1997) with attention: every word looks directly at every other word to decide what matters. Transformers trained fast on parallel hardware and scaled further than anything before.</p>
-<p class="src">Source: <a href="https://arxiv.org/abs/1706.03762" rel="noopener">Vaswani et al., “Attention Is All You Need” (2017)</a></p>
+<blockquote>The title is a nod to the Beatles’ “All You Need Is Love”. The eight authors’ names are in random order, because all had contributed equally.</blockquote>
+<p class="src">Sources: <a href="https://arxiv.org/abs/1706.03762" rel="noopener">Vaswani et al., “Attention Is All You Need” (2017)</a> · <a href="https://en.wikipedia.org/wiki/Attention_Is_All_You_Need" rel="noopener">The paper’s history (Wikipedia)</a></p>
 </article>
 </section>
 <section style="--c:#ff2e7e">
 <h2>Generative era <small>2018–2026</small></h2>
 <article id="t2018">
 <h3><b>2018</b> Pretrained language models</h3>
-<p>Models pretrained on huge amounts of text, such as BERT and GPT, transfer to many tasks.</p>
+<p class="hook">First, it read the library</p>
+<p>One model first learns language from huge amounts of text, and only then the task. BERT and GPT change the field.</p>
 <p class="more">Instead of training a fresh model for each job, labs pretrained one large model to predict text, then fine-tuned it. One model now topped benchmarks in translation, question answering and sentiment at once.</p>
-<p class="src">Source: <a href="https://arxiv.org/abs/1810.04805" rel="noopener">Devlin et al., the BERT paper (2018)</a></p>
+<blockquote>The first of these models was called ELMo. Google’s answer had to be BERT, and for a while new models kept arriving with the names of Muppets.</blockquote>
+<p class="src">Sources: <a href="https://arxiv.org/abs/1810.04805" rel="noopener">Devlin et al., the BERT paper (2018)</a> · <a href="https://www.deeplearning.ai/the-batch/inside-ais-muppet-empire" rel="noopener">The Batch, “Inside AI’s Muppet Empire”</a></p>
 </article>
 <article id="t2020">
 <h3><b>2020</b> GPT-3 and AlphaFold 2</h3>
-<p>Scale unlocks few-shot learning, and AI predicts protein shapes with lab-level accuracy.</p>
+<p class="hook">A fifty-year puzzle folds up</p>
+<p>AlphaFold 2 predicts how proteins fold, and GPT-3 shows what sheer size can do.</p>
 <p class="more">GPT-3’s 175 billion parameters let it do new tasks from a few examples in a prompt. The same year, DeepMind’s AlphaFold 2 solved the 50-year-old protein-folding problem at the CASP14 assessment, later earning a Nobel Prize in Chemistry.</p>
-<p class="src">Sources: <a href="https://arxiv.org/abs/2005.14165" rel="noopener">Brown et al., the GPT-3 paper (2020)</a> · <a href="https://doi.org/10.1038/s41586-021-03819-2" rel="noopener">Jumper et al., the AlphaFold paper (2021)</a></p>
+<blockquote>One lab had tried for ten years to work out the shape of a single protein. With AlphaFold’s model they had it in half an hour.</blockquote>
+<p class="src">Sources: <a href="https://arxiv.org/abs/2005.14165" rel="noopener">Brown et al., the GPT-3 paper (2020)</a> · <a href="https://doi.org/10.1038/s41586-021-03819-2" rel="noopener">Jumper et al., the AlphaFold paper (2021)</a> · <a href="https://www.scientificamerican.com/article/deepminds-ai-makes-gigantic-leap-in-solving-protein-structures/" rel="noopener">Scientific American, on the AlphaFold leap</a></p>
 </article>
 <article id="t2021">
 <h3><b>2021</b> AI learns to write code</h3>
+<p class="hook">Press Tab to accept</p>
 <p>GitHub Copilot suggests whole lines and functions as programmers type.</p>
 <p class="more">Built on OpenAI’s Codex, a model trained on public source code, Copilot turned a comment or a function name into working code inside the editor. It became the first generative AI tool that many professionals used every day, and pointed towards the coding agents that followed. The same year, DALL·E drew images from written descriptions.</p>
-<p class="src">Source: <a href="https://github.blog/news-insights/product-news/introducing-github-copilot-ai-pair-programmer/" rel="noopener">GitHub, “Introducing GitHub Copilot” (2021)</a></p>
+<blockquote>In GitHub’s own test, developers with Copilot finished a small web server in 1 hour 11 minutes. Those without it needed 2 hours 41.</blockquote>
+<p class="src">Sources: <a href="https://github.blog/news-insights/product-news/introducing-github-copilot-ai-pair-programmer/" rel="noopener">GitHub, “Introducing GitHub Copilot” (2021)</a> · <a href="https://blog.github.com/news-insights/research/research-quantifying-github-copilots-impact-on-developer-productivity-and-happiness/" rel="noopener">GitHub, the productivity experiment</a></p>
 </article>
 <article id="t2022">
 <h3><b>2022</b> Image generation and ChatGPT</h3>
-<p>Diffusion models paint from text prompts, and a chat interface brings AI to everyone.</p>
+<p class="hook">Out of noise, a picture</p>
+<p>Type a sentence and a picture appears. In November ChatGPT opens, and AI belongs to everyone.</p>
 <p class="more">Diffusion models learn to remove noise step by step, so they can start from static and arrive at a picture that matches a prompt. In November, ChatGPT reached an estimated 100 million users within about two months.</p>
-<p class="src">Sources: <a href="https://arxiv.org/abs/2112.10752" rel="noopener">Rombach et al., latent diffusion (2022)</a> · <a href="https://openai.com/index/chatgpt/" rel="noopener">OpenAI, “Introducing ChatGPT” (2022)</a></p>
+<blockquote>OpenAI released ChatGPT as a mere “research preview”. Asked why it took off, one of its makers said: “Honestly, we don’t understand. We don’t know.”</blockquote>
+<p class="src">Sources: <a href="https://arxiv.org/abs/2112.10752" rel="noopener">Rombach et al., latent diffusion (2022)</a> · <a href="https://openai.com/index/chatgpt/" rel="noopener">OpenAI, “Introducing ChatGPT” (2022)</a> · <a href="https://www.technologyreview.com/2023/03/03/1069311/inside-story-oral-history-how-chatgpt-built-openai/amp/" rel="noopener">MIT Technology Review, how ChatGPT was built</a></p>
 </article>
 <article id="t2023">
 <h3><b>2023</b> Multimodal models</h3>
-<p>Models read images and text together and pass professional exams.</p>
+<p class="hook">It looked at a sketch and built it</p>
+<p>GPT-4 and its rivals take in pictures as well as words, and pass exams made for people.</p>
 <p class="more">GPT-4 took in pictures as well as words, explained charts and photos, and scored around the top tenth of test takers on a simulated bar exam. Google’s Gemini followed in December. AI assistants moved from novelty to everyday work tools.</p>
-<p class="src">Source: <a href="https://openai.com/research/gpt-4" rel="noopener">OpenAI, the GPT-4 announcement (2023)</a></p>
+<blockquote>On launch day, OpenAI’s Greg Brockman photographed a website he had scribbled in a notebook. GPT-4 turned the drawing into a working page.</blockquote>
+<p class="src">Sources: <a href="https://openai.com/research/gpt-4" rel="noopener">OpenAI, the GPT-4 announcement (2023)</a> · <a href="https://www.semafor.com/article/03/14/2023/what-gpt4-can-do" rel="noopener">Semafor, the GPT-4 demonstration</a></p>
 </article>
 <article id="t2024">
 <h3><b>2024</b> Reasoning models</h3>
-<p>Models learn to think step by step before answering, improving sharply at maths and code.</p>
+<p class="hook">It stops to think</p>
+<p>Models learn to reason step by step before they answer, and jump ahead in maths and code.</p>
 <p class="more">Trained with reinforcement learning to write out long chains of thought, reasoning models such as OpenAI’s o1 explore, check and backtrack before giving an answer. Scores on competition maths and science questions jumped.</p>
-<p class="src">Source: <a href="https://openai.com/index/introducing-openai-o1-preview/" rel="noopener">OpenAI, “Introducing OpenAI o1-preview” (2024)</a></p>
+<blockquote>On a hard school maths exam, the AIME, the older GPT-4o solved 12% of the problems. The model that took time to think solved 74%.</blockquote>
+<p class="src">Sources: <a href="https://openai.com/index/introducing-openai-o1-preview/" rel="noopener">OpenAI, “Introducing OpenAI o1-preview” (2024)</a> · <a href="https://openai.com/index/learning-to-reason-with-llms/" rel="noopener">OpenAI, “Learning to reason with LLMs”</a></p>
 </article>
 <article id="t2025">
 <h3><b>2025</b> Agents</h3>
-<p>AI works on its own for long stretches, using terminals, browsers and codebases to finish real tasks.</p>
+<p class="hook">Give it the goal, not the steps</p>
+<p>Agents work on their own for long stretches, in terminals, browsers and code, and finish real tasks.</p>
 <p class="more">Coding agents such as Claude Code began writing, testing and shipping software with little supervision. Progress was now measured by how long an AI could work on a task: the research group METR found that length doubling about every seven months.</p>
-<p class="src">Source: <a href="https://metr.org/blog/2025-03-19-measuring-ai-ability-to-complete-long-tasks/" rel="noopener">METR, “Measuring AI Ability to Complete Long Tasks”</a></p>
+<blockquote>Collins Dictionary made “vibe coding” its word of the year: describing what you want and letting the AI write the program.</blockquote>
+<p class="src">Sources: <a href="https://metr.org/blog/2025-03-19-measuring-ai-ability-to-complete-long-tasks/" rel="noopener">METR, “Measuring AI Ability to Complete Long Tasks”</a> · <a href="https://www.euronews.com/2025/11/06/vibe-coding-named-word-of-the-year-by-collins-dictionary" rel="noopener">Euronews, the word of the year</a></p>
 </article>
 <article id="t2026">
 <h3><b>2026</b> AI coworkers</h3>
+<p class="hook">A new kind of colleague</p>
 <p>Agents take on everyday office work, and frontier models start finding software flaws at scale.</p>
 <p class="more">AI use shifted from asking to delegating. Microsoft counted fifteen times more active agents in its office software than a year earlier, and on the OpenRouter marketplace agent workflows grew from 19% of usage to 79% in under a year. In February, Anthropic reported that a model had found more than 500 serious flaws in open-source software.</p>
-<p class="src">Sources: <a href="https://www.microsoft.com/en-us/worklab/work-trend-index/agents-human-agency-and-the-opportunity-for-every-organization" rel="noopener">Microsoft Work Trend Index 2026</a> · <a href="https://www.anthropic.com/research/zero-days" rel="noopener">Anthropic, on AI-found software flaws</a> · <a href="https://www.aei.org/domestic-policy/2026-tech-year-in-review/" rel="noopener">AEI, 2026 in review</a></p>
+<blockquote>Two in three AI users fear falling behind without it. And of those who use agents most, 43% deliberately do some work without AI, to stay sharp.</blockquote>
+<p class="src">Sources: <a href="https://www.microsoft.com/en-us/worklab/work-trend-index/agents-human-agency-and-the-opportunity-for-every-organization" rel="noopener">Microsoft Work Trend Index 2026</a> · <a href="https://www.anthropic.com/research/zero-days" rel="noopener">Anthropic, on AI-found software flaws</a> · <a href="https://www.aei.org/domestic-policy/2026-tech-year-in-review/" rel="noopener">AEI, 2026 in review</a> · <a href="https://www.geekwire.com/2026/microsofts-new-research-finds-an-ai-paradox-holdin" rel="noopener">GeekWire, on the 2026 survey</a></p>
 </article>
 </section>
 <section style="--c:#7a8f98">
 <h2>What comes next <small>2028–2035</small></h2>
 <article id="t2028">
 <h3><b>2028</b> Prediction: AI research partners</h3>
+<p class="hook">Who had the idea?</p>
 <p>Agents run experiments and analyse results alongside scientists as a matter of course.</p>
 <p class="more">If today’s trends hold, AI systems will design and run large parts of experiments in biology, materials and software, with humans setting goals and checking results. Expect faster discovery, and new arguments over credit and verification.</p>
+<blockquote>A question to take with you: if the machine has the idea, whose name goes on the paper?</blockquote>
 </article>
 <article id="t2030">
 <h3><b>2030</b> Prediction: robots that learn by watching</h3>
+<p class="hook">Watch me once</p>
 <p>General-purpose robots pick up household and warehouse tasks from demonstration.</p>
 <p class="more">Models trained on video and robot data could let machines learn a new task from a few demonstrations. Physical work is harder than text, so expect uneven progress: warehouses and factories first, homes later.</p>
+<blockquote>A question to take with you: which chore would you hand over first?</blockquote>
 </article>
 <article id="t2035">
 <h3><b>2035</b> Prediction: the open questions</h3>
+<p class="hook">Where does the path lead?</p>
 <p>How capable, how safe and how widely shared: the choices made now set the path.</p>
 <p class="more">Forecasts beyond a few years are guesses. The big unknowns are whether progress keeps its pace, whether alignment and security keep up, and how the gains are shared. The path forks; which branch we take is still being decided.</p>
+<blockquote>A question to take with you: who should get to decide?</blockquote>
 </article>
 </section>
 <!-- timeline:end -->
@@ -275,7 +342,17 @@
 <script src="js/vendor/three.min.js"></script>
 <script src="js/data.js"></script>
 <script src="js/text.js"></script>
-<script src="js/visuals.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/letters.js"></script>
+<script src="js/kit.js"></script>
+<script src="js/stages-1.js"></script>
+<script src="js/stages-2.js"></script>
+<script src="js/stages-3.js"></script>
+<script src="js/stages-4.js"></script>
+<script src="js/stages-5.js"></script>
+<script src="js/minis.js"></script>
+<script src="js/world.js"></script>
+<script src="js/sound.js"></script>
 <script src="js/main.js"></script>
 </body>
 </html>

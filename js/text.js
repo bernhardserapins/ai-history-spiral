@@ -12,7 +12,7 @@
       const a = ms[0].y, b = ms[ms.length - 1].y;
       return `<section style="--c:${e.c}">\n<h2>${esc(e.n)} <small>${a === b ? a : a + '–' + b}</small></h2>\n` + ms.map(m => {
         const src = sources(m).map(([l, u]) => `<a href="${esc(u)}" rel="noopener">${esc(l)}</a>`).join(' · ');
-        return `<article id="t${m.y}">\n<h3><b>${m.y}</b> ${esc(cap(m.t))}</h3>\n<p>${esc(m.d)}</p>\n<p class="more">${esc(m.more)}</p>\n` +
+        return `<article id="t${m.y}">\n<h3><b>${m.y}</b> ${esc(cap(m.t))}</h3>\n<p class="hook">${esc(m.h.replace(/\n/g, ' '))}</p>\n<p>${esc(m.d)}</p>\n<p class="more">${esc(m.more)}</p>\n${m.hu ? `<blockquote>${esc(m.hu)}</blockquote>\n` : ''}` +
           (src ? `<p class="src">${sources(m).length > 1 ? 'Sources' : 'Source'}: ${src}</p>\n` : '') + '</article>';
       }).join('\n') + '\n</section>';
     }).join('\n');
