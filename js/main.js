@@ -115,12 +115,13 @@ canvas.addEventListener('wheel', e => {
   wAcc += d;
   if (Math.abs(wAcc) >= 30) { wDir = Math.sign(wAcc); step(wDir); wAcc = 0; armed = false; wLow = a; wLock = now + (mouse ? 160 : 420); }
 }, { passive: false });
-// Dragging pulls one scene apart and the next one together under your hand; let go past a fifth of the way and it finishes by itself.
+// Dragging holds the spiral like a page on a phone: pull it down and you climb (later), push it up and you go down (earlier);
+// sideways, pulling left is later. It pulls one scene apart and the next one together under your hand; let go past a fifth of the way and it finishes by itself.
 let drag = null;
-canvas.addEventListener('pointerdown', e => { if (e.button) return; drag = { x: e.clientX, y: e.clientY, d: 0, dir: 0, at: performance.now() }; try { canvas.setPointerCapture(e.pointerId); } catch (_) {} });
+canvas.addEventListener('pointerdown', e => { if (e.button) return; drag = { x: e.clientX, y: e.clientY, d: 0, dir: 0, flat: false, at: performance.now() }; try { canvas.setPointerCapture(e.pointerId); } catch (_) {} });
 canvas.addEventListener('pointermove', e => {
   if (e.pointerType === 'mouse') { WORLD.px = e.clientX / innerWidth * 2 - 1; WORLD.py = e.clientY / innerHeight * 2 - 1; }
-  if (!drag) return; const dx = drag.x - e.clientX, dy = drag.y - e.clientY, d = Math.abs(dx) > Math.abs(dy) ? dx : dy; drag.d = d;
+  if (!drag) return; const dx = drag.x - e.clientX, dy = e.clientY - drag.y; if (!drag.dir) drag.flat = Math.abs(dx) > Math.abs(dy); const d = drag.flat ? dx : dy; drag.d = d;   // the axis is fixed once the pull begins
   if (!drag.dir) { if (Math.abs(d) < 12 || WORLD.trip) return; const b = WORLD.at + Math.sign(d); if (b < -1 || b > N) return; setFilm(false); setOpen(false); drag.dir = Math.sign(d); WORLD.begin(b); }
   WORLD.scrub(d * drag.dir / Math.max(320, Math.min(innerWidth, 900)) * .95);
 });

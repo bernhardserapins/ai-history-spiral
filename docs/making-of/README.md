@@ -268,7 +268,7 @@ One human moment changed with its links. For 2024 the card compared 12% with 74%
 
 The spiral climbs with the years, but scrolling down used to move you up it. Now up is up: scroll up or press the up arrow to climb to later years, scroll down or press the down arrow to go back.
 
-The opening screen is the foot of the spiral, so scrolling down there does nothing. A small hint under the buttons shows the way. On a touch screen it says "Swipe up to climb".
+The opening screen is the foot of the spiral, so scrolling down there does nothing. A small hint under the buttons shows the way. On a touch screen it says "Swipe down to climb", because there you hold the page itself: pulling it down brings what is above into view. Dragging used to work the other way round and was turned to match.
 
 | Before | After |
 |---|---|

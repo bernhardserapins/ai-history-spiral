@@ -7,7 +7,7 @@
      cut the panel's shape out of the canvas at the wrong, mirrored place and leave a blank band over the scene. */
   --panel:rgb(255 255 255/.996)}
 *{box-sizing:border-box;min-width:0}
-html,body{height:100%;margin:0}
+html,body{height:100%;margin:0;overscroll-behavior:none}   /* pulling down climbs, it must not reload the page */
 body{background:var(--bg);color:var(--ink);font:16px/1.45 Archivo,"Helvetica Neue",Arial,sans-serif;overflow:hidden}
 button{font:inherit;color:inherit;cursor:pointer}
 i{font-style:normal}
@@ -45,6 +45,7 @@ button.main:hover{background:#0d3d50!important}
 
 #intro{position:fixed;left:calc(2.2vw + 8px);top:calc(15vh + min(15.6vw,33vh)*1.9);z-index:4;transition:opacity .4s}
 #intro p{margin:0 0 18px;font-size:21px;font-weight:700}
+#intro{pointer-events:none}#intro button{pointer-events:auto}   /* a swipe or scroll that starts on the words reaches the spiral */
 /* The opening view is the foot of the spiral, so the first move is up. */
 #hint{flex-basis:100%;margin-top:8px;font-size:16px;font-weight:700}
 #hint i{display:inline-block;animation:climb 1.8s ease-in-out infinite}
