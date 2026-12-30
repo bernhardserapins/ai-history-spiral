@@ -50,7 +50,8 @@ Owner: Bernie. Decisions below were made with him; ask before reversing them.
 
 ### Layout
 
-- Wide screens: scene fills the window, subject left of centre (`cam.ox`), card at the bottom right. Narrow (at most 760px wide, or portrait): numeral on top, scene in the free area between numeral and card, card at the bottom. `cam.w` and `cam.h` say how much room a subject needs there; if something is cut off on a phone, raise `w`.
+- **A phone held sideways** (at most 500px high, wider than high) is treated as a wide screen with everything smaller; the hint sits beside the buttons. The rule for "narrow" stands in two places that must match: `layout()` in `main.js` and the media query in `style.css`.
+- Wide screens: scene fills the window, subject left of centre (`cam.ox`), card at the bottom right. Narrow (at most 760px wide and over 500px high, or portrait): numeral on top, scene in the free area between numeral and card, card at the bottom. `cam.w` and `cam.h` say how much room a subject needs there; if something is cut off on a phone, raise `w`.
 - Stories fit without scrolling at 1366×768 and up, 720×800 and 390×844. On shorter phones the story scrolls and the button row stays in reach. On phones the "In the scene" line is hidden.
 
 ## Files

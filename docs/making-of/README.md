@@ -23,7 +23,8 @@ The same milestone, Deep Blue in 1997, in the first build and today:
 | [7. Version 2](#7-version-2) | 22 Dec | All ten built: items 14 to 23 | `fab51c7` |
 | [8. Easier reading](#8-easier-reading) | 30 Dec | Links for curious people instead of academic papers | `main` |
 | [9. Up is up](#9-up-is-up) | 30 Dec | Scrolling and the arrow keys follow the spiral, with a hint on the opening screen | `v3.0` |
-| [10. A hand shows the way](#10-a-hand-shows-the-way) | 30 Dec | On touch screens a small hand swipes down | `main` |
+| [10. A hand shows the way](#10-a-hand-shows-the-way) | 30 Dec | On touch screens a small hand swipes down | `8b2892f` |
+| [11. Phones held sideways](#11-phones-held-sideways) | 30 Dec | Everything fits on a low, wide screen | `main` |
 
 ## 0. The brief
 
@@ -282,6 +283,14 @@ On a phone the hint said "Swipe down to climb" next to an arrow pointing up. Now
 | Before | After |
 |---|---|
 | ![Before: an arrow pointing up beside "Swipe down to climb"](img/10-before-hand.webp) | ![After: a small hand swiping down beside "Swipe down to climb"](img/10-after-hand.webp) |
+
+## 11. Phones held sideways
+
+On a phone held sideways the opening buttons and the hint ran off the bottom of the screen. The title, buttons, cards and ending are now smaller there, and the hint moved up beside the buttons. A long story still scrolls inside its card, with the buttons always in reach.
+
+| Before | After |
+|---|---|
+| ![Before: the opening buttons run off the screen](img/11-before-sideways.webp) | ![After: title, buttons and hint all fit](img/11-after-sideways.webp) |
 
 ## Going back
 
