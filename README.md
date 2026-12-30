@@ -19,7 +19,7 @@ Then open http://localhost:8000.
 
 ## Controls
 
-Scroll, drag, or use the arrow keys to climb: one push of the wheel or trackpad moves one milestone. Click a scene, press Enter, or choose "Read the story" for the details. **Play** runs the whole climb by itself in about six minutes. **Sound** is off until you switch it on. Clicking the title returns to the whole spiral, and "Text version" shows the timeline as plain text. Links like `#y1997` jump to a milestone.
+Scroll up or press the up arrow to climb to later years, scroll down or press the down arrow to go back down; dragging and the left and right arrows work too. One push of the wheel or trackpad moves one milestone. Click a scene, press Enter, or choose "Read the story" for the details. **Play** runs the whole climb by itself in about six minutes. **Sound** is off until you switch it on. Clicking the title returns to the whole spiral, and "Text version" shows the timeline as plain text. Links like `#y1997` jump to a milestone.
 
 If the page feels slow it lowers its own quality; `?q=0` to `?q=3` in the address fixes a level.
 

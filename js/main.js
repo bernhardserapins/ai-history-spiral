@@ -87,13 +87,15 @@ $('mode').onclick = () => setMode(!textMode);
 addEventListener('keydown', e => {
   if (textMode || e.metaKey || e.ctrlKey || e.altKey || (e.target.closest && e.target.closest('input,textarea'))) return;
   const k = e.key, onPage = e.target === body || e.target === canvas;   // not on a button or link
-  if (['ArrowRight', 'ArrowDown', 'PageDown', 'j'].includes(k)) { step(1); e.preventDefault(); }
-  else if (['ArrowLeft', 'ArrowUp', 'PageUp', 'k'].includes(k)) { step(-1); e.preventDefault(); }
+  // up and down follow the spiral, which climbs with the years: up is later, down is earlier
+  if (['ArrowRight', 'ArrowUp', 'PageUp', 'k'].includes(k)) { step(1); e.preventDefault(); }
+  else if (['ArrowLeft', 'ArrowDown', 'PageDown', 'j'].includes(k)) { step(-1); e.preventDefault(); }
   else if (k === 'Home') go(-1); else if (k === 'End') go(N);
   else if (k === 'Escape') { if (film) setFilm(false); else setOpen(false); }
   else if ((k === 'Enter' || k === ' ') && onPage) { if (film) setFilm(false); else if (WORLD.want < 0) go(0); else if (WORLD.want >= N) go(-1); else setOpen(!open); e.preventDefault(); }
 });
-// Wheel and trackpad: one push moves one milestone. A trackpad keeps sending ever smaller events
+// Wheel and trackpad: scrolling up climbs the spiral (later), scrolling down goes back down (earlier);
+// sideways, right is later. One push moves one milestone. A trackpad keeps sending ever smaller events
 // after the fingers lift (momentum); those never start another step, so a flick cannot skip
 // several milestones. A new step needs a pause, a stream that clearly picks up again from its
 // lowest point, or a change of direction, and never within 0.42s of the last step.
@@ -103,7 +105,7 @@ let wAcc = 0, wLow = 1e9, wLast = 0, wLock = 0, wDir = 0, armed = true, mouse = 
 canvas.addEventListener('wheel', e => {
   e.preventDefault();
   // the event's own time, not the time we get to handle it: a slow frame must not look like a pause
-  const now = e.timeStamp || performance.now(), d = (e.deltaY || e.deltaX) * (e.deltaMode === 1 ? 32 : e.deltaMode === 2 ? innerHeight : 1), a = Math.abs(d);
+  const now = e.timeStamp || performance.now(), d = (-e.deltaY || e.deltaX) * (e.deltaMode === 1 ? 32 : e.deltaMode === 2 ? innerHeight : 1), a = Math.abs(d);
   const notch = e.deltaMode !== 0 || (a >= 50 && e.wheelDeltaY !== undefined && Math.abs(e.wheelDeltaY) % 120 === 0);
   if (now - wLast > 160) { wAcc = 0; wLow = 1e9; armed = true; mouse = notch; }                     // a pause starts a new gesture
   else if (now >= wLock && !armed && (a > wLow * 2 + 8 || (a > 6 && Math.sign(d) === -wDir))) { armed = true; wAcc = 0; }   // so does a new push, or turning round
