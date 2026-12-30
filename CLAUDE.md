@@ -65,7 +65,9 @@ Owner: Bernie. Decisions below were made with him; ask before reversing them.
 
 **To test or take pictures:** `spiral.manual()` stops the clock, `spiral.run(seconds, step)` moves it on, `spiral.stats()` gives draw calls and triangles, `WORLD.jump(i)` goes to a milestone at once.
 
-**Sources.** Link the original paper or the organisation's own page, not an encyclopedia (one Wikipedia link remains, for the game-by-game record of the AlphaGo match). Keep labels short.
+**Sources ("Read more").** Bernie's rule since 2026-12-30, which reverses the earlier one: the site is for curious people who are new to AI, so links must invite exploring, not feel like a reading list for academics. Link Wikipedia or another easy, engaging article, video or interview. Link a paper or a technical report only when nothing easier backs the text. Open every link before adding it, and check that the numbers on the card match it: each `hu` text must be confirmed by one of its milestone's links. Keep labels short.
+
+Kept on purpose: the word2vec paper (2013: "1.6 billion words", "less than a day"), the Hinton interview transcript (1986: the "six months" story) and OpenAI's GPT-4 page (2023: the bar exam result). No easier page with those facts was found.
 
 ## Milestones and scenes
 
@@ -112,7 +114,7 @@ python -m http.server 8000   # in the repo root, then open http://localhost:8000
 
 ## Hosting and versions
 
-Repo: `bernhardserapins/ai-history-spiral` (private). GitHub Pages must be enabled by the owner in Settings → Pages (branch `main`, root). Pages on a private repo needs a paid plan; otherwise make the repo public or use another static host (Cloudflare Pages, Netlify). Once the site has a public address, add `og:url` and make `og:image` an absolute URL in `index.html` (link previews need that).
+Repo: `bernhardserapins/ai-history-spiral` (public, checked 2026-12-30). GitHub Pages must be enabled by the owner in Settings → Pages (branch `main`, root). Any other static host (Cloudflare Pages, Netlify) works too. Once the site has a public address, add `og:url` and make `og:image` an absolute URL in `index.html` (link previews need that).
 
 **To go back to version 1:** the branch `version-1` is the complete old site. Look at it with `git worktree add ../v1 origin/version-1`; restore it by making a commit on `main` with that content (`git checkout origin/version-1 -- .` after `git rm -r .`), never by rewriting history. GitHub releases and tags can only be made by the owner: Claude's sessions are refused.
 
@@ -136,7 +138,7 @@ Bernie picks items by number, so keep the numbering. Update the status here when
 | 10 | 3D text labels drawn before Archivo had loaded | Done 2026-12-21 |
 | 11 | Search and sharing: plain-HTML timeline, fallback when WebGL is missing, social preview image, favicon, self-hosted font | Done 2026-12-21 (preview image needs an absolute URL once hosted) |
 | 12 | Performance: draw calls, hide distant scenes | Done 2026-12-21 (opening view 679 → 266 draw calls; scenes still use one material per part) |
-| 13 | Content: sources, 2026 entry, "GPT-3 and AlphaFold 2" wrap, candidate additions | Done 2026-12-21 (added word2vec 2013 and Copilot 2021; LSTM and DQN mentioned in stories) |
+| 13 | Content: sources, 2026 entry, "GPT-3 and AlphaFold 2" wrap, candidate additions | Done 2026-12-21 (added word2vec 2013 and Copilot 2021; LSTM and DQN mentioned in stories); its rule on sources was reversed 2026-12-30, see Sources above |
 | 14 | Every milestone its own full-screen stage, the year behind it | Done 2026-12-22 |
 | 15 | Real materials and light | Done 2026-12-22 |
 | 16 | Light and weather per era (always light theme) | Done 2026-12-22 |
