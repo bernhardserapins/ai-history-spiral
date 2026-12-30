@@ -2,7 +2,7 @@
 
 ![The opening view](og.png)
 
-Eighty years of teaching machines to think, on one 3D spiral. Thirty milestones, from the 1943 artificial neuron to today's agents and three predictions, each a full-screen animated scene with a story, a human moment and links to its sources. Between them, thousands of grains carry one scene up the spiral and build the next.
+Eighty years of teaching machines to think, on one 3D spiral. Thirty milestones, from the 1943 artificial neuron to today's agents and three predictions, each a full-screen animated scene with a story, a human moment and links to easy further reading. Between them, thousands of grains carry one scene up the spiral and build the next.
 
 - **The making of**, from the first sketch to this version, with before and after pictures: [docs/making-of](docs/making-of/README.md)
 - **Version 1** of the site is kept on the branch [`version-1`](../../tree/version-1)

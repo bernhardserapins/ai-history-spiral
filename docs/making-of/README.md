@@ -1,6 +1,6 @@
 # The making of “A history of AI”
 
-How this site went from a sketch of a spiral to thirty full-screen scenes, in three days in December 2026. Every step that changed the look is here, with pictures from before and after.
+How this site went from a sketch of a spiral to thirty full-screen scenes, in December 2026. Every step that changed the look is here, with pictures from before and after.
 
 The same milestone, Deep Blue in 1997, in the first build and today:
 
@@ -20,7 +20,9 @@ The same milestone, Deep Blue in 1997, in the first build and today:
 | [4. Review, items 1 to 6](#4-review-items-1-to-6) | 21 Dec | True colours, bigger scenes, light theme only | `69ef802` |
 | [5. Review, items 7 to 13](#5-review-items-7-to-13) | 21 Dec | Better scenes, navigation, text version, speed, sources. **This is version 1** | `d61dc10`, branch `version-1` |
 | [6. Ten ideas](#6-ten-ideas) | 22 Dec | Concept pictures for a much bolder site | |
-| [7. Version 2](#7-version-2) | 22 Dec | All ten built: items 14 to 23 | `main` |
+| [7. Version 2](#7-version-2) | 22 Dec | All ten built: items 14 to 23 | `fab51c7` |
+| [8. Easier reading](#8-easier-reading) | 30 Dec | Links for curious people instead of academic papers | `main` |
+| [9. Up is up](#9-up-is-up) | 30 Dec | Scrolling and the arrow keys follow the spiral, with a hint on the opening screen | `main` |
 
 ## 0. The brief
 
@@ -249,6 +251,28 @@ After the last prediction the camera steps back, and the whole climb is there at
 ### Not known yet
 
 All of this was built and tested on a computer without a graphics card. How smoothly it runs on a normal laptop or phone, and how it behaves in Safari and Firefox, still has to be tried. The page lowers its own quality when it feels slow.
+
+## 8. Easier reading
+
+The links under each story used to lead to the original papers. That was correct, but it felt like homework. The wish now: people should explore their curiosity, not feel as if they were reading an academic paper.
+
+So most papers made way for Wikipedia, magazine articles and one set of animated drawings (3Blue1Brown, for 1986), and the line now starts with "Read more" instead of "Sources". The magazine stories behind the human moments stayed. Three less easy links stayed too, because nothing simpler confirms what the card says: the word2vec paper, an interview with Geoffrey Hinton and OpenAI's GPT-4 page.
+
+One human moment changed with its links. For 2024 the card compared 12% with 74% on a school maths exam; the easier articles give OpenAI's other pair of results, 13% and 83%, so the card now says the same as the pages it links to.
+
+| Before | After |
+|---|---|
+| ![Before: links to papers, 1986](img/8-before-1986.webp) | ![After: links to easy reading, 1986](img/8-after-1986.webp) |
+
+## 9. Up is up
+
+The spiral climbs with the years, but scrolling down used to move you up it. Now up is up: scroll up or press the up arrow to climb to later years, scroll down or press the down arrow to go back.
+
+The opening screen is the foot of the spiral, so scrolling down there does nothing. A small hint under the buttons shows the way. On a touch screen it says "Swipe up to climb".
+
+| Before | After |
+|---|---|
+| ![Before: the opening screen without a hint](img/9-before-hint.webp) | ![After: the opening screen with the hint "Scroll up to climb"](img/9-after-hint.webp) |
 
 ## Going back
 

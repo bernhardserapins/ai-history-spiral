@@ -55,7 +55,7 @@ function show(i) {
     const m = M[i]; $('card').style.setProperty('--c', E[m.e].c);
     $('cEra').innerHTML = m.e === NEXT ? `<b>${m.y}, a prediction</b> · ${esc(name(m))}` : `<b>${m.y}</b> · ${esc(name(m))}`;
     $('cTitle').textContent = m.h; $('cText').textContent = m.d; $('cMore').textContent = m.more; $('cSee').textContent = m.see; $('cHuman').textContent = m.hu || ''; $('cHuman').hidden = !m.hu;
-    const src = AI_TEXT.sources(m), s = $('cSrc'); s.hidden = !src.length; s.innerHTML = (src.length > 1 ? 'Sources: ' : 'Source: ') + src.map(([l, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(l)}</a>`).join(' · ');
+    const src = AI_TEXT.sources(m), s = $('cSrc'); s.hidden = !src.length; s.innerHTML = 'Read more: ' + src.map(([l, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(l)}</a>`).join(' · ');
     lead('prev', i - 1, 'Earlier'); lead('next', i + 1, 'Later'); $('card').scrollTop = 0; $('knob').style.left = ((i + .5) / N * 100) + '%';
   }
   home();
