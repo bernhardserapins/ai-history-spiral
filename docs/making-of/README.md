@@ -22,7 +22,8 @@ The same milestone, Deep Blue in 1997, in the first build and today:
 | [6. Ten ideas](#6-ten-ideas) | 22 Dec | Concept pictures for a much bolder site | |
 | [7. Version 2](#7-version-2) | 22 Dec | All ten built: items 14 to 23 | `fab51c7` |
 | [8. Easier reading](#8-easier-reading) | 30 Dec | Links for curious people instead of academic papers | `main` |
-| [9. Up is up](#9-up-is-up) | 30 Dec | Scrolling and the arrow keys follow the spiral, with a hint on the opening screen | `main` |
+| [9. Up is up](#9-up-is-up) | 30 Dec | Scrolling and the arrow keys follow the spiral, with a hint on the opening screen | `v3.0` |
+| [10. A hand shows the way](#10-a-hand-shows-the-way) | 30 Dec | On touch screens a small hand swipes down | `main` |
 
 ## 0. The brief
 
@@ -273,6 +274,14 @@ The opening screen is the foot of the spiral, so scrolling down there does nothi
 | Before | After |
 |---|---|
 | ![Before: the opening screen without a hint](img/9-before-hint.webp) | ![After: the opening screen with the hint "Scroll up to climb"](img/9-after-hint.webp) |
+
+## 10. A hand shows the way
+
+On a phone the hint said "Swipe down to climb" next to an arrow pointing up. Now a small hand shows the move instead: it presses, pulls down with a pink trail behind it, and lifts off. With a mouse the hint keeps its arrow.
+
+| Before | After |
+|---|---|
+| ![Before: an arrow pointing up beside "Swipe down to climb"](img/10-before-hand.webp) | ![After: a small hand swiping down beside "Swipe down to climb"](img/10-after-hand.webp) |
 
 ## Going back
 

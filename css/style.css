@@ -50,8 +50,13 @@ button.main:hover{background:#0d3d50!important}
 #hint{flex-basis:100%;margin-top:8px;font-size:16px;font-weight:700}
 #hint i{display:inline-block;animation:climb 1.8s ease-in-out infinite}
 @keyframes climb{50%{transform:translateY(-5px)}}
-#hint .touch{display:none}
-@media(hover:none) and (pointer:coarse){#hint .wheel{display:none}#hint .touch{display:inline}}
+#hint .touch{display:none;align-items:center;gap:8px}
+/* On touch screens a small hand shows the move: it presses, pulls down and lifts off. */
+#hint .hand{fill:#fff;stroke:var(--ink);stroke-width:1.8;stroke-linejoin:round;animation:swipe 2.4s cubic-bezier(.5,0,.3,1) infinite}
+#hint .trail{fill:none;stroke:var(--hot);stroke-width:4;stroke-linecap:round;stroke-dasharray:18 40;animation:trail 2.4s cubic-bezier(.5,0,.3,1) infinite}
+@keyframes swipe{0%{transform:translateY(1px);opacity:0}15%{transform:translateY(1px);opacity:1}65%{transform:translateY(19px);opacity:1}82%,100%{transform:translateY(19px);opacity:0}}
+@keyframes trail{0%,15%{stroke-dashoffset:18;opacity:0}16%{stroke-dashoffset:18;opacity:1}65%{stroke-dashoffset:0;opacity:1}82%,100%{stroke-dashoffset:0;opacity:0}}
+@media(hover:none) and (pointer:coarse){#hint .wheel{display:none}#hint .touch{display:flex}}
 body:not(.intro) #intro,body:not(.outro) #ending{opacity:0;pointer-events:none;visibility:hidden}
 
 #card{position:fixed;right:var(--pad);bottom:66px;z-index:4;width:min(384px,calc(100% - 32px));max-height:calc(100% - 140px);overflow:auto;background:var(--panel);border-top:6px solid var(--c,var(--ink));padding:18px 22px 0;transition:opacity .35s,transform .5s cubic-bezier(.2,.7,.2,1),width .3s}
@@ -122,7 +127,7 @@ footer{position:fixed;left:var(--pad);right:var(--pad);bottom:0;z-index:3;height
 }
 @media(max-height:700px){body.open #card{max-width:calc(100% - 24px)}#more p,#more blockquote{font-size:14px;margin-bottom:7px}#card h2{font-size:25px}#card .era{margin-bottom:4px}#card p{margin-bottom:7px}.ctl{padding-bottom:14px}.ctl button,.row button{height:42px}}
 @media(max-width:380px){.ctl button{padding:0 9px}header nav button{padding:0 9px}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}#hint i{animation:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}#hint :is(i,.hand,.trail){animation:none}#hint .hand{transform:translateY(19px)}}
 
 /* Text version: what the page is without scripts or WebGL, and what "Text version" switches to. */
 #text{display:none}
