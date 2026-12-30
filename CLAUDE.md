@@ -41,7 +41,7 @@ Owner: Bernie. Decisions below were made with him; ask before reversing them.
 - **`world.js`** holds the ribbon, the small models standing on it, the stages, the camera and the grains. A stage is built when first needed. `WORLD.at` is -1 in the opening view, N in the ending view.
 - **Grains (idea 17):** leaving a scene, its surfaces come apart into thousands of grains that travel up the ribbon and land as the next scene. Every material made with `K.mat` / `K.flat` has a hook that dissolves it with the same timing (`leaves` / `lands`), so an object vanishes exactly where its grain lifts off. Materials flagged `soft` (grounds, mist) fade instead. The number of grains grows from a handful in 1943 to a storm today.
 - **Dragging** pulls the transition by hand; let go past a fifth and it completes. One push of wheel or trackpad moves one milestone (rule and reasons in the comment above the wheel handler in `main.js`; `tools/wheel-test.js` replays twelve sequences and the keys).
-- **Up is up** (Bernie, 2026-12-30): wheel up, arrow up and PageUp climb the spiral to later milestones; wheel down, arrow down and PageDown go down to earlier ones. Left and right arrows stay earlier and later.
+- **Up is up** (Bernie, 2026-12-30): wheel up, arrow up and PageUp climb the spiral to later milestones; wheel down, arrow down and PageDown go down to earlier ones. Left and right arrows stay earlier and later. The opening view is the foot of the spiral, where scrolling down does nothing, so a hint there says "Scroll up to climb" ("Swipe up to climb" on touch screens).
 - **Film mode:** Play runs the whole climb in just under six minutes. `stay` in a stage is its time in the film (default 6.6 s).
 - **Sound** is off until asked for. `sound.js` makes everything with Web Audio: a mood per era (wind in the winters), object sounds through `K.cue(t, period, [[time, name, volume], …])` in the scenes, and a sweep for the climb.
 - **Small models on the spiral** (`minis.js`, 1.1 MB, about half that when compressed) are simplified copies of the scenes. **Run `node tools/build-minis.js` after changing how a scene looks.**
@@ -113,7 +113,7 @@ python -m http.server 8000   # in the repo root, then open http://localhost:8000
 
 ## Hosting and versions
 
-Repo: `bernhardserapins/ai-history-spiral` (private). GitHub Pages must be enabled by the owner in Settings → Pages (branch `main`, root). Pages on a private repo needs a paid plan; otherwise make the repo public or use another static host (Cloudflare Pages, Netlify). Once the site has a public address, add `og:url` and make `og:image` an absolute URL in `index.html` (link previews need that).
+Repo: `bernhardserapins/ai-history-spiral` (public, confirmed by Bernie 2026-12-30). GitHub Pages must be enabled by the owner in Settings → Pages (branch `main`, root); another static host works too (Cloudflare Pages, Netlify). Once the site has a public address, add `og:url` and make `og:image` an absolute URL in `index.html` (link previews need that).
 
 **To go back to version 1:** the branch `version-1` is the complete old site. Look at it with `git worktree add ../v1 origin/version-1`; restore it by making a commit on `main` with that content (`git checkout origin/version-1 -- .` after `git rm -r .`), never by rewriting history. GitHub releases and tags can only be made by the owner: Claude's sessions are refused.
 
