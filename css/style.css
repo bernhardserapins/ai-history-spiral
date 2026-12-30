@@ -7,7 +7,7 @@
      cut the panel's shape out of the canvas at the wrong, mirrored place and leave a blank band over the scene. */
   --panel:rgb(255 255 255/.996)}
 *{box-sizing:border-box;min-width:0}
-html,body{height:100%;margin:0}
+html,body{height:100%;margin:0;overscroll-behavior:none}   /* pulling down climbs, it must not reload the page */
 body{background:var(--bg);color:var(--ink);font:16px/1.45 Archivo,"Helvetica Neue",Arial,sans-serif;overflow:hidden}
 button{font:inherit;color:inherit;cursor:pointer}
 i{font-style:normal}
@@ -45,6 +45,13 @@ button.main:hover{background:#0d3d50!important}
 
 #intro{position:fixed;left:calc(2.2vw + 8px);top:calc(15vh + min(15.6vw,33vh)*1.9);z-index:4;transition:opacity .4s}
 #intro p{margin:0 0 18px;font-size:21px;font-weight:700}
+#intro{pointer-events:none}#intro button{pointer-events:auto}   /* a swipe or scroll that starts on the words reaches the spiral */
+/* The opening view is the foot of the spiral, so the first move is up. */
+#hint{flex-basis:100%;margin-top:8px;font-size:16px;font-weight:700}
+#hint i{display:inline-block;animation:climb 1.8s ease-in-out infinite}
+@keyframes climb{50%{transform:translateY(-5px)}}
+#hint .touch{display:none}
+@media(hover:none) and (pointer:coarse){#hint .wheel{display:none}#hint .touch{display:inline}}
 body:not(.intro) #intro,body:not(.outro) #ending{opacity:0;pointer-events:none;visibility:hidden}
 
 #card{position:fixed;right:var(--pad);bottom:66px;z-index:4;width:min(384px,calc(100% - 32px));max-height:calc(100% - 140px);overflow:auto;background:var(--panel);border-top:6px solid var(--c,var(--ink));padding:18px 22px 0;transition:opacity .35s,transform .5s cubic-bezier(.2,.7,.2,1),width .3s}
@@ -115,7 +122,7 @@ footer{position:fixed;left:var(--pad);right:var(--pad);bottom:0;z-index:3;height
 }
 @media(max-height:700px){body.open #card{max-width:calc(100% - 24px)}#more p,#more blockquote{font-size:14px;margin-bottom:7px}#card h2{font-size:25px}#card .era{margin-bottom:4px}#card p{margin-bottom:7px}.ctl{padding-bottom:14px}.ctl button,.row button{height:42px}}
 @media(max-width:380px){.ctl button{padding:0 9px}header nav button{padding:0 9px}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}#hint i{animation:none}}
 
 /* Text version: what the page is without scripts or WebGL, and what "Text version" switches to. */
 #text{display:none}

@@ -22,6 +22,7 @@ The same milestone, Deep Blue in 1997, in the first build and today:
 | [6. Ten ideas](#6-ten-ideas) | 22 Dec | Concept pictures for a much bolder site | |
 | [7. Version 2](#7-version-2) | 22 Dec | All ten built: items 14 to 23 | `fab51c7` |
 | [8. Easier reading](#8-easier-reading) | 30 Dec | Links for curious people instead of academic papers | `main` |
+| [9. Up is up](#9-up-is-up) | 30 Dec | Scrolling and the arrow keys follow the spiral, with a hint on the opening screen | `main` |
 
 ## 0. The brief
 
@@ -262,6 +263,16 @@ One human moment changed with its links. For 2024 the card compared 12% with 74%
 | Before | After |
 |---|---|
 | ![Before: links to papers, 1986](img/8-before-1986.webp) | ![After: links to easy reading, 1986](img/8-after-1986.webp) |
+
+## 9. Up is up
+
+The spiral climbs with the years, but scrolling down used to move you up it. Now up is up: scroll up or press the up arrow to climb to later years, scroll down or press the down arrow to go back.
+
+The opening screen is the foot of the spiral, so scrolling down there does nothing. A small hint under the buttons shows the way. On a touch screen it says "Swipe down to climb", because there you hold the page itself: pulling it down brings what is above into view. Dragging used to work the other way round and was turned to match.
+
+| Before | After |
+|---|---|
+| ![Before: the opening screen without a hint](img/9-before-hint.webp) | ![After: the opening screen with the hint "Scroll up to climb"](img/9-after-hint.webp) |
 
 ## Going back
 
