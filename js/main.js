@@ -134,7 +134,8 @@ addEventListener('hashchange', () => { const i = byYear(); if (i >= 0 && i !== W
 // ---------- sizes: the part of the screen the interface leaves free ----------
 const free = { x: 0, y: 0, w: 1, h: 1 };
 function layout() {
-  const W = innerWidth, H = innerHeight; narrow = W <= 760 || W / H < 1;
+  const W = innerWidth, H = innerHeight; narrow = W / H < 1 || (W <= 760 && H > 500);   // the same rule as in style.css; a phone held sideways is wide
+ 
   const c = (WORLD.at < 0 ? $('intro') : WORLD.at >= N ? $('ending') : $('card')).getBoundingClientRect(), top = narrow ? Math.min(W * .26, H * .19) + 58 : 60, foot = cine || film ? H - 40 : Math.min(H - 60, c.top || H);
   free.x = 0; free.w = W; free.y = narrow ? top * .8 : 0; free.h = narrow ? Math.max(120, foot - free.y) : H; WORLD.layout(W, H, narrow, free);
 }
